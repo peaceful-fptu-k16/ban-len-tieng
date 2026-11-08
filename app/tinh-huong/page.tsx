@@ -1,5 +1,5 @@
-import { SiteExperience } from "@/components/site-experience";
+import { CuteExperience } from "@/components/cute-experience";
 
 export default function ScenariosPage() {
-  return <SiteExperience screen="scenarios" />;
+  return <CuteExperience screen="challenge" />;
 }

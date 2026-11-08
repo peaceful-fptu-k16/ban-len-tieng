@@ -1,5 +1,5 @@
-import { SiteExperience } from "@/components/site-experience";
+import { CuteExperience } from "@/components/cute-experience";
 
 export default function RecognitionPage() {
-  return <SiteExperience screen="recognition" />;
+  return <CuteExperience screen="recognize" />;
 }

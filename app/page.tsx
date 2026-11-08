@@ -1,5 +1,5 @@
-import { SiteExperience } from "@/components/site-experience";
+import { CuteExperience } from "@/components/cute-experience";
 
 export default function Home() {
-  return <SiteExperience screen="home" />;
+  return <CuteExperience screen="home" />;
 }
