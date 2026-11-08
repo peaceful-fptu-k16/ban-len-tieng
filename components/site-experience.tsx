@@ -153,20 +153,26 @@ function HomeScreen() {
         <div className="hero__blob hero__blob--two" aria-hidden="true" />
         <div className="shell hero__grid">
           <div className="hero__copy">
-            <span className="eyebrow"><Sparkles size={16} /> Không im lặng • Không đứng một mình</span>
+            <span className="hero__edition">Chiến dịch học đường / 2026</span>
             <h1><span>Bạn lên tiếng</span> trước hành vi<br />bắt nạt học đường</h1>
-            <p className="hero__lead">Mỗi tiếng nói đúng lúc có thể tạo nên một nơi học tập an toàn, tử tế và đầy tình bạn.</p>
+            <p className="hero__lead">Nhận ra điều không ổn. Chọn một hành động an toàn. Tìm đúng người để cùng giải quyết.</p>
             <div className="hero__actions">
               <Link className="button button--primary" href="/nhan-dien">Khám phá cách lên tiếng <ArrowRight /></Link>
               <Link className="button button--ghost" href="/tim-ho-tro"><HeartHandshake /> Em cần hỗ trợ</Link>
             </div>
-            <div className="trust-note"><span><Check /> Không cần đăng nhập</span><span><Check /> Không lưu thông tin cá nhân</span></div>
+            <div className="hero__route" aria-label="Ba bước sử dụng website">
+              <span><b>01</b> Nhận ra</span>
+              <i aria-hidden="true" />
+              <span><b>02</b> Hành động</span>
+              <i aria-hidden="true" />
+              <span><b>03</b> Kết nối</span>
+            </div>
           </div>
           <div className="hero__visual">
             <div className="speech-card speech-card--top"><span>Xin chào, mình là Bara!</span><small>Mình sẽ đồng hành cùng bạn.</small></div>
             <Mascot />
             <div className="speech-card speech-card--bottom"><ShieldCheck /><span><strong>Bình tĩnh</strong><small>Luôn có cách an toàn</small></span></div>
-            <span className="sticker sticker--kind">TỬ TẾ ✦</span>
+            <span className="sticker sticker--kind">DŨNG CẢM ✦</span>
           </div>
         </div>
         <a className="scroll-hint" href="#bat-dau"><span>Cuộn để bắt đầu</span><span className="scroll-hint__mouse">↓</span></a>
@@ -174,9 +180,9 @@ function HomeScreen() {
 
       <section className="section shell" id="bat-dau">
         <div className="section-heading">
-          <span className="eyebrow"><MousePointerClick size={16} /> Bắt đầu từ đây</span>
-          <h2>Em muốn tìm hiểu điều gì?</h2>
-          <p>Chọn một chủ đề phù hợp với điều em đang quan tâm. Không có lựa chọn nào là sai.</p>
+          <span className="section-index">01 / KHÁM PHÁ</span>
+          <h2>Một nơi an toàn bắt đầu<br />từ điều em chọn làm tiếp theo.</h2>
+          <p>Bốn lối đi ngắn, rõ ràng — từ nhận biết vấn đề đến tìm được một người sẵn sàng lắng nghe.</p>
         </div>
         <div className="quick-grid">
           {quickCards.map((card) => {
@@ -197,9 +203,9 @@ function HomeScreen() {
       <section className="memory-section">
         <div className="shell memory-grid">
           <div className="memory-title">
-            <span className="eyebrow"><Lightbulb size={16} /> Ghim lại nhé!</span>
-            <h2>3 điều em cần nhớ</h2>
-            <p>Nếu bắt nạt xảy ra, hãy hít thở, ưu tiên an toàn và nhớ ba điều này.</p>
+            <span className="section-index">02 / LUÔN NHỚ</span>
+            <h2>Ba điều quan trọng hơn mọi lời khuyên khác.</h2>
+            <p>Khi mọi thứ trở nên rối, hãy quay về ba điểm tựa đơn giản này.</p>
           </div>
           <div className="notes-stack">
             <article className="note note--blue"><span>01</span><h3>Không phải lỗi của em</h3><p>Không ai đáng bị làm tổn thương hay chế giễu.</p></article>
@@ -210,7 +216,7 @@ function HomeScreen() {
       </section>
 
       <section className="shell home-cta">
-        <div><span className="eyebrow eyebrow--light"><HeartHandshake size={16} /> Bara luôn ở đây</span><h2>Em không cần giải quyết chuyện này một mình.</h2></div>
+        <div><span className="section-index section-index--light">03 / BƯỚC TIẾP THEO</span><h2>Em không cần giải quyết chuyện này một mình.</h2></div>
         <Link className="button button--light" href="/tim-ho-tro">Tìm người lớn đáng tin cậy <ArrowRight /></Link>
       </section>
     </>
