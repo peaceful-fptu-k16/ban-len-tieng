@@ -319,6 +319,14 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
 .cw-call { min-height: 58px; display: inline-flex; align-items: center; gap: 10px; padding: 0 20px; border-radius: 18px; color: white !important; background: var(--cw-purple); box-shadow: 0 10px 20px rgba(88,65,162,.24); font-size: 19px; font-weight: 950; }
 .cw-call svg { width: 23px; }
 .cw-call span { padding-left: 10px; border-left: 1px solid rgba(255,255,255,.3); font-size: 11px; }
+.cw-safety-journeys { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+.cw-safety-journeys button { min-height: 116px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 15px; padding: 20px; text-align: left; border: 2px solid transparent; border-radius: 23px; color: var(--cw-ink); background: white; box-shadow: var(--cw-soft-shadow); cursor: pointer; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+.cw-safety-journeys button:hover { transform: translateY(-4px); }
+.cw-safety-journeys button.is-active { border-color: var(--cw-purple); background: var(--cw-mint); }
+.cw-safety-journeys button > svg { width: 48px; height: 48px; padding: 12px; border-radius: 16px; color: white; background: var(--cw-purple); }
+.cw-safety-journeys strong, .cw-safety-journeys small { display: block; }
+.cw-safety-journeys strong { font-family: "Baloo 2",sans-serif; font-size: 21px; line-height: 1.15; }
+.cw-safety-journeys small { margin-top: 5px; color: var(--cw-muted); font-size: 12px; line-height: 1.5; }
 .cw-safety-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
 .cw-safety-steps button { min-height: 180px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 23px; text-align: left; border: 1px solid #e4deee; border-radius: 23px; color: var(--cw-ink); background: white; box-shadow: var(--cw-soft-shadow); cursor: pointer; transition: .2s ease; }
 .cw-safety-steps button:hover { transform: translateY(-5px); }
@@ -437,6 +445,7 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
   .cw-safety-hero .cw-mascot { width: 290px; justify-self: center; margin: -20px 0 -65px; }
   .cw-safety-actions { display: grid; }
   .cw-call { justify-content: center; }
+  .cw-safety-journeys { grid-template-columns: 1fr; }
   .cw-contact-title { margin-top: 75px; }
   .cw-111-note { grid-template-columns: auto 1fr; }
   .cw-111-note a { grid-column: 2; justify-self: start; }
