@@ -15,10 +15,14 @@
 }
 
 body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietnam Pro", "Nunito", "Segoe UI", sans-serif; letter-spacing: 0; }
-.cw-root { min-height: 100vh; overflow: hidden; background: var(--cw-ivory); color: var(--cw-ink); }
+.cw-root { min-height: 100vh; overflow-x: clip; background: var(--cw-ivory); color: var(--cw-ink); }
 .cw-root * { box-sizing: border-box; }
 .cw-root a { color: inherit; text-decoration: none; }
 .cw-root button, .cw-root textarea { font: inherit; }
+.cw-root h1, .cw-root h2, .cw-root h3 { text-wrap: balance; overflow-wrap: normal; }
+.cw-root p { text-wrap: pretty; }
+.cw-reveal { opacity: 0; transform: translateY(28px); transition: opacity .72s ease, transform .72s cubic-bezier(.22,1,.36,1); }
+.cw-reveal.is-visible { opacity: 1; transform: none; }
 .cw-shell { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
 .cw-skip { position: fixed; left: 16px; top: -70px; z-index: 1000; padding: 12px 18px; border-radius: 15px; color: white !important; background: var(--cw-purple); }
 .cw-skip:focus { top: 16px; }
@@ -109,6 +113,25 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
 .cw-card-arrow { position: absolute; z-index: 2; right: 22px; bottom: 22px; width: 45px; height: 45px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--cw-purple); }
 .cw-card-arrow svg { width: 18px; }
 
+.cw-journey-section { padding: 105px 0; background: linear-gradient(180deg,#fff9f3,#f6f1ff); }
+.cw-journey-map { position: relative; display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+.cw-journey-map::before { content: ""; position: absolute; left: 11%; right: 11%; top: 39px; height: 3px; background: repeating-linear-gradient(90deg,var(--cw-purple) 0 9px,transparent 9px 17px); opacity: .24; }
+.cw-journey-map a { position: relative; min-height: 245px; display: flex; flex-direction: column; align-items: center; padding: 24px 20px; text-align: center; border: 1px solid rgba(88,65,162,.09); border-radius: 28px; background: white; box-shadow: var(--cw-soft-shadow); transition: transform .25s ease, box-shadow .25s ease; }
+.cw-journey-map a:hover { transform: translateY(-7px) rotate(-.5deg); box-shadow: var(--cw-shadow); }
+.cw-journey-map a > span { position: relative; z-index: 2; width: 45px; height: 45px; display: grid; place-items: center; border: 4px solid white; border-radius: 50%; color: white; background: var(--cw-purple); box-shadow: 0 0 0 2px var(--cw-lavender); font-weight: 900; }
+.cw-journey-map a > svg { width: 33px; height: 33px; margin: 25px 0 14px; color: var(--cw-purple); }
+.cw-journey-map h3 { margin: 0 0 8px; font-family: "Baloo 2",sans-serif; font-size: 24px; }
+.cw-journey-map p { margin: 0; color: var(--cw-muted); font-size: 13px; line-height: 1.6; }
+.cw-journey-map a:nth-child(2) { background: var(--cw-pink); }
+.cw-journey-map a:nth-child(3) { background: var(--cw-mint); }
+.cw-journey-map a:nth-child(4) { background: var(--cw-yellow); }
+.cw-daily-mission { display: grid; grid-template-columns: .72fr 1.5fr auto; align-items: center; gap: 24px; margin-top: 24px; padding: 24px 28px; border-radius: 24px; color: white; background: var(--cw-purple); box-shadow: var(--cw-shadow); }
+.cw-daily-mission > div { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 900; text-transform: uppercase; }
+.cw-daily-mission > div svg { width: 19px; color: var(--cw-yellow); }
+.cw-daily-mission p { margin: 0; color: #eee9ff; line-height: 1.6; }
+.cw-daily-mission a { display: inline-flex; align-items: center; gap: 7px; padding: 11px 15px; border-radius: 14px; color: var(--cw-purple) !important; background: white; font-size: 13px; font-weight: 900; white-space: nowrap; }
+.cw-daily-mission a svg { width: 16px; }
+
 .cw-story-section { padding: 110px 0; background: linear-gradient(130deg, #f5efff, #fff8fb); }
 .cw-story-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 65px; align-items: center; }
 .cw-story-intro h2 em { color: var(--cw-purple); font-style: normal; }
@@ -185,6 +208,14 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
 .cw-compare-card h3 { margin: 16px 0 10px; font-family: "Baloo 2",sans-serif; font-size: 34px; line-height: 1.1; }
 .cw-compare-card p { color: #625e76; line-height: 1.7; }
 .cw-compare-card strong { color: var(--cw-purple); }
+.cw-quick-check { display: grid; grid-template-columns: 1.15fr .85fr; gap: 42px; align-items: center; padding: 42px; border: 4px solid white; border-radius: 30px; background: linear-gradient(135deg,var(--cw-yellow),#fff8dc); box-shadow: var(--cw-shadow); }
+.cw-quick-check h2 { margin: 16px 0 10px; font-family: "Baloo 2",sans-serif; font-size: 39px; line-height: 1.05; }
+.cw-quick-check p { margin: 0; color: #665d49; line-height: 1.7; }
+.cw-quick-check__choices { display: grid; gap: 10px; }
+.cw-quick-check__choices button { min-height: 58px; display: flex; align-items: center; gap: 10px; padding: 11px 15px; text-align: left; border: 1px solid rgba(88,65,162,.16); border-radius: 17px; color: var(--cw-ink); background: rgba(255,255,255,.85); font-weight: 800; cursor: pointer; }
+.cw-quick-check__choices button:hover, .cw-quick-check__choices button.is-active { color: white; border-color: var(--cw-purple); background: var(--cw-purple); transform: translateX(3px); }
+.cw-quick-check__choices button svg { width: 20px; flex: 0 0 auto; }
+.cw-quick-check__choices > p { padding: 15px; border-radius: 15px; color: #514c65; background: white; font-size: 13px; }
 .cw-mini-guide { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; padding: 42px; border-radius: 30px; background: var(--cw-blue); }
 .cw-mini-guide .cw-mascot { width: 200px; }
 .cw-mini-guide > div > span { color: var(--cw-purple); font-size: 11px; font-weight: 900; text-transform: uppercase; }
@@ -234,7 +265,17 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
 .cw-feedback > div { display: flex; gap: 15px; }
 .cw-feedback button { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; color: var(--cw-purple); background: none; font-weight: 900; cursor: pointer; }
 .cw-feedback button svg { width: 16px; }
+.cw-skill-badge { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 15px; margin: 0 0 20px; padding: 18px 20px; border: 2px solid #e6c65b; border-radius: 20px; background: var(--cw-yellow); animation: cw-story-in .35s ease both; }
+.cw-skill-badge > span { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; color: #765b00; background: white; }
+.cw-skill-badge > span svg { fill: #f3cc48; }
+.cw-skill-badge strong { color: var(--cw-purple); }
+.cw-skill-badge p { margin: 3px 0 0; color: #665d49; font-size: 13px; line-height: 1.55; }
 
+.cw-voice-how { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 18px; }
+.cw-voice-how > div { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; padding: 18px; border: 1px solid rgba(88,65,162,.09); border-radius: 19px; background: white; box-shadow: var(--cw-soft-shadow); }
+.cw-voice-how span { grid-row: 1/3; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; color: white; background: var(--cw-purple); font-weight: 900; }
+.cw-voice-how strong { align-self: end; }
+.cw-voice-how p { margin: 3px 0 0; color: var(--cw-muted); font-size: 12px; line-height: 1.5; }
 .cw-privacy-note { display: flex; align-items: center; gap: 13px; margin-bottom: 22px; padding: 17px 20px; border: 1px solid #c8ead8; border-radius: 19px; background: var(--cw-mint); }
 .cw-privacy-note > svg { flex: 0 0 auto; color: var(--cw-purple); }
 .cw-privacy-note strong, .cw-privacy-note span { display: block; }
@@ -326,6 +367,8 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
   .cw-game { grid-template-columns: .72fr 1.28fr; }
   .cw-footer__grid { grid-template-columns: 1fr 1fr; }
   .cw-footer nav { grid-column: 1/-1; grid-template-columns: repeat(4,1fr); }
+  .cw-journey-map { grid-template-columns: repeat(2,1fr); }
+  .cw-journey-map::before { display: none; }
 }
 
 @media (max-width: 720px) {
@@ -336,8 +379,8 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
   .cw-brand__cloud { width: 40px; height: 34px; }
   .cw-home-hero { min-height: auto; padding: 50px 0 75px; }
   .cw-home-hero::after { bottom: -115px; }
-  .cw-home-hero h1 { font-size: clamp(45px,13vw,61px); }
-  .cw-home-hero__copy > p { font-size: 16px; }
+  .cw-home-hero h1 { max-width: 540px; font-size: clamp(42px,12.3vw,57px); line-height: .98; }
+  .cw-home-hero__copy > p { font-size: 16px; line-height: 1.65; }
   .cw-home-hero__actions { display: grid; }
   .cw-home-hero__visual { min-height: 380px; margin-top: -5px; }
   .cw-home-hero__visual .cw-mascot { width: 370px; }
@@ -348,6 +391,15 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
   .cw-section-title h2, .cw-story-intro h2, .cw-promise h2, .cw-game h2, .cw-journal h2, .cw-voice-next h2 { font-size: 36px; }
   .cw-needs { grid-template-columns: 1fr; }
   .cw-need-card { min-height: 270px; }
+  .cw-journey-section { padding-block: 78px; }
+  .cw-journey-map { grid-template-columns: 1fr; gap: 11px; }
+  .cw-journey-map a { min-height: 0; display: grid; grid-template-columns: auto auto 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 13px; padding: 18px; text-align: left; }
+  .cw-journey-map a > span { grid-row: 1/3; width: 43px; height: 43px; border-width: 3px; }
+  .cw-journey-map a > svg { grid-row: 1/3; width: 28px; height: 28px; margin: 0; }
+  .cw-journey-map h3 { align-self: end; margin: 0; font-size: 21px; }
+  .cw-journey-map p { align-self: start; }
+  .cw-daily-mission { grid-template-columns: 1fr; gap: 12px; padding: 22px; }
+  .cw-daily-mission a { justify-self: stretch; justify-content: center; }
   .cw-story-section { padding-block: 80px; }
   .cw-comic { grid-template-columns: 1fr; min-height: 650px; }
   .cw-comic__scene { min-height: 300px; }
@@ -356,12 +408,15 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
   .cw-promise .cw-mascot { justify-self: end; margin: -45px -30px -80px 0; opacity: .72; }
   .cw-page-hero { padding: 68px 0 55px; }
   .cw-page-hero__inner { grid-template-columns: 1fr; }
-  .cw-page-hero h1 { font-size: 46px; }
+  .cw-page-hero h1 { max-width: 570px; font-size: 43px; line-height: 1; }
+  .cw-page-hero p { font-size: 16px; line-height: 1.65; }
   .cw-page-hero__mini { display: none; }
   .cw-topic-grid, .cw-contact-grid, .cw-safety-steps { grid-template-columns: 1fr; }
   .cw-topic { min-height: 245px; }
   .cw-compare-card { grid-template-columns: 1fr; padding: 27px; }
   .cw-compare-face { max-width: 190px; margin: auto; }
+  .cw-quick-check { grid-template-columns: 1fr; gap: 25px; padding: 25px 21px; }
+  .cw-quick-check h2 { font-size: 32px; }
   .cw-mini-guide { grid-template-columns: 1fr; padding: 28px; }
   .cw-mini-guide .cw-mascot { justify-self: center; margin: -70px 0 -35px; }
   .cw-next { align-items: flex-start; flex-direction: column; }
@@ -374,6 +429,7 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
   .cw-journal__content { min-height: 0; padding: 30px 20px; border-radius: 24px; }
   .cw-journal__head .cw-mascot { display: none; }
   .cw-mode { grid-template-columns: 1fr; }
+  .cw-voice-how { grid-template-columns: 1fr; }
   .cw-voice-next { align-items: flex-start; flex-direction: column; padding: 27px 22px; }
   .cw-safety-hero { padding: 65px 0 45px; }
   .cw-safety-hero__grid { grid-template-columns: 1fr; }
@@ -384,7 +440,7 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
   .cw-contact-title { margin-top: 75px; }
   .cw-111-note { grid-template-columns: auto 1fr; }
   .cw-111-note a { grid-column: 2; justify-self: start; }
-  .cw-footer { padding-bottom: 110px; }
+  .cw-footer { padding-bottom: 132px; }
   .cw-footer__grid { grid-template-columns: 1fr; }
   .cw-footer nav { grid-column: auto; grid-template-columns: 1fr 1fr; }
   .cw-footer__note { grid-column: auto; }
@@ -397,7 +453,9 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
 
 @media (max-width: 390px) {
   .cw-brand strong { font-size: 14px; }
-  .cw-home-hero h1 { font-size: 43px; }
+  .cw-home-hero h1 { font-size: 40px; }
+  .cw-page-hero h1, .cw-safety-hero h1 { font-size: 40px; }
+  .cw-section-title h2, .cw-story-intro h2, .cw-promise h2, .cw-game h2, .cw-journal h2, .cw-voice-next h2 { font-size: 33px; }
   .cw-home-hero__visual { min-height: 340px; }
   .cw-game__art { min-height: 390px; }
   .cw-111-note { padding: 20px; }
@@ -405,4 +463,5 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
 
 @media (prefers-reduced-motion: reduce) {
   .cw-root *, .cw-root *::before, .cw-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .cw-reveal { opacity: 1; transform: none; }
 }

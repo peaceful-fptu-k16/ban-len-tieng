@@ -28,7 +28,7 @@ import {
   Wifi,
   X,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 type Screen = "home" | "recognize" | "challenge" | "voice" | "safety";
 
@@ -145,12 +145,25 @@ function HomeScreen() {
         </div>
       </section>
 
-      <section className="cw-section cw-shell" id="hom-nay">
+      <section className="cw-section cw-shell cw-reveal" id="hom-nay">
         <div className="cw-section-title cw-section-title--center"><span>Hành trình của bạn</span><h2>Hôm nay, bạn cần điều gì?</h2><p>Không cần biết bắt đầu từ đâu. Chọn điều gần với bạn nhất nhé.</p></div>
         <div className="cw-needs">{needs.map((item) => { const Icon = item.icon; return <Link className={`cw-need-card cw-need-card--${item.color}`} href={item.href} key={item.title}><span className="cw-need-card__icon"><Icon /></span><h3>{item.title}</h3><p>{item.copy}</p><span className="cw-card-arrow"><ArrowRight /></span></Link>; })}</div>
       </section>
 
-      <section className="cw-story-section">
+      <section className="cw-journey-section cw-reveal">
+        <div className="cw-shell">
+          <div className="cw-section-title cw-section-title--center"><span>Bản đồ kỹ năng</span><h2>Bốn trạm, một hành trình an toàn</h2><p>Mỗi trạm chỉ mất vài phút. Bạn có thể bắt đầu ở bất cứ đâu và quay lại bất cứ lúc nào.</p></div>
+          <div className="cw-journey-map">
+            <Link href="/nhan-dien"><span>01</span><BookOpen /><h3>Nhìn rõ</h3><p>Nhận biết dấu hiệu và ranh giới.</p></Link>
+            <Link href="/tinh-huong"><span>02</span><Star /><h3>Thử cách</h3><p>Luyện chọn hành động an toàn.</p></Link>
+            <Link href="/goc-len-tieng"><span>03</span><MessageCircleHeart /><h3>Chuẩn bị lời</h3><p>Sắp xếp cảm xúc trước khi kể.</p></Link>
+            <Link href="/tim-ho-tro"><span>04</span><ShieldCheck /><h3>Tìm đồng đội</h3><p>Kết nối người lớn đáng tin cậy.</p></Link>
+          </div>
+          <div className="cw-daily-mission"><div><Sparkles /><span>Nhiệm vụ tử tế hôm nay</span></div><p>Hỏi một người bạn: <strong>“Hôm nay bạn ổn không?”</strong> rồi dành một phút để thật sự lắng nghe.</p><Link href="/tinh-huong">Nhận thử thách <ArrowRight /></Link></div>
+        </div>
+      </section>
+
+      <section className="cw-story-section cw-reveal">
         <div className="cw-shell cw-story-layout">
           <div className="cw-story-intro"><span className="cw-kicker"><BookHeart /> Câu chuyện nhỏ hôm nay</span><h2>Đọc một chút.<br />Nghĩ một chút.<br /><em>Rồi cùng hành động.</em></h2><div className="cw-story-controls"><button onClick={() => setStory((story - 1 + stories.length) % stories.length)} aria-label="Câu chuyện trước"><ArrowLeft /></button><span>{story + 1} / {stories.length}</span><button onClick={() => setStory((story + 1) % stories.length)} aria-label="Câu chuyện tiếp theo"><ArrowRight /></button></div></div>
           <article className={`cw-comic cw-comic--${stories[story].color}`} key={story}>
@@ -175,6 +188,7 @@ const recognizeTopics = [
 function RecognizeScreen() {
   const [openCard, setOpenCard] = useState<number | null>(null);
   const [compare, setCompare] = useState<"joke" | "hurt">("joke");
+  const [checkAnswer, setCheckAnswer] = useState<"yes" | "unsure" | null>(null);
   return (
     <>
       <PageHero number="02" label="Hiểu để bảo vệ mình" title="Bắt nạt trông như thế nào?" copy="Mở từng trang của cuốn comic này để nhận ra điều gì là đùa vui và điều gì đang làm một người tổn thương." tone="lavender" />
@@ -184,6 +198,10 @@ function RecognizeScreen() {
       </section>
 
       <section className="cw-compare-section"><div className="cw-shell"><div className="cw-section-title cw-section-title--center"><span>Đùa vui hay làm tổn thương?</span><h2>Cảm xúc của người trong cuộc rất quan trọng</h2></div><div className="cw-compare-tabs"><button className={compare === "joke" ? "is-active" : ""} onClick={() => setCompare("joke")}>Đùa vui</button><button className={compare === "hurt" ? "is-active" : ""} onClick={() => setCompare("hurt")}>Làm tổn thương</button></div><article className={`cw-compare-card cw-compare-card--${compare}`}><div className="cw-compare-face" aria-hidden="true"><span>{compare === "joke" ? "◡" : "︵"}</span></div><div><span className="cw-kicker">Tình huống ở lớp</span><h3>{compare === "joke" ? "Cả hai cùng thấy vui và có thể dừng lại" : "Một bạn đã khó chịu nhưng biệt danh vẫn tiếp tục"}</h3><p>{compare === "joke" ? "Hai người có vị thế ngang nhau, cùng cười thật lòng và tôn trọng khi ai đó nói “dừng lại”." : "An cười gượng, tránh mọi người và đã nhiều lần đề nghị dừng. Đây không còn là chuyện đùa vui."}</p><strong>{compare === "joke" ? "Tôn trọng ranh giới của nhau." : "Hãy hỏi thăm An và báo người lớn tin cậy."}</strong></div></article></div></section>
+
+      <section className="cw-section cw-shell cw-reveal">
+        <div className="cw-quick-check"><div><span className="cw-kicker"><Sparkles /> Kiểm tra nhanh</span><h2>Việc này có thể là bắt nạt không?</h2><p>“Một bạn liên tục giấu cặp của Linh dù Linh đã nói dừng lại. Linh sợ đi học và khó tự bảo vệ mình.”</p></div><div className="cw-quick-check__choices"><button className={checkAnswer === "yes" ? "is-active" : ""} onClick={() => setCheckAnswer("yes")}><CheckCircle2 /> Có thể là bắt nạt</button><button className={checkAnswer === "unsure" ? "is-active" : ""} onClick={() => setCheckAnswer("unsure")}><Heart /> Mình chưa chắc</button>{checkAnswer && <p aria-live="polite">{checkAnswer === "yes" ? "Bạn đã nhận ra đủ ba dấu hiệu: cố ý, lặp lại và Linh khó tự bảo vệ." : "Chưa chắc cũng không sao. Khi một bạn đã nói dừng mà hành vi vẫn lặp lại, hãy hỏi thăm và báo người lớn tin cậy."}</p>}</div></div>
+      </section>
 
       <section className="cw-section cw-shell"><div className="cw-mini-guide"><SquadMascot compact /><div><span>Mây nhắc nhỏ</span><h2>Ba câu hỏi để nhận ra</h2><ol><li><b>1</b>Việc này có cố ý làm ai đó buồn hoặc sợ không?</li><li><b>2</b>Nó có lặp lại hoặc dễ tiếp tục không?</li><li><b>3</b>Người bị nhắm tới có khó tự bảo vệ mình không?</li></ol></div></div><div className="cw-next"><span>Đã hiểu dấu hiệu?</span><Link className="cw-button cw-button--primary" href="/tinh-huong">Thử một tình huống <ArrowRight /></Link></div></section>
     </>
@@ -220,6 +238,7 @@ function ChallengeScreen() {
     <>
       <PageHero number="03" label="Nếu là bạn thì sao?" title="Thử thách tình huống" copy="Không có điểm trừ hay xếp hạng. Bạn có thể thử nhiều cách và khám phá lựa chọn nào giúp mọi người an toàn hơn." tone="pink" />
       <section className="cw-section cw-shell"><div className="cw-challenge-progress"><div><span>Hành trình kỹ năng</span><strong>{learned.length} / {challenges.length} ngôi sao</strong></div><div>{challenges.map((_, index) => <i className={learned.includes(index) ? "is-done" : step === index ? "is-current" : ""} key={index}><Star /></i>)}</div></div>
+        {learned.length === challenges.length && <div className="cw-skill-badge" aria-live="polite"><span><Star /></span><div><strong>Huy hiệu “Bạn đồng hành an toàn”</strong><p>Bạn đã luyện đủ ba kỹ năng: không hùa theo, ở bên người bị tổn thương và tìm người lớn hỗ trợ.</p></div></div>}
         <article className="cw-game"><div className="cw-game__art"><span className="cw-game__tag">Tình huống {step + 1}/{challenges.length} · {challenges[step].label}</span><div className="cw-game__scene"><span className="cw-game__window" /><span className="cw-game__desk" /><div className="cw-game__characters"><i /><i /><i /></div><span className="cw-game__bubble">Mình nên làm gì nhỉ?</span></div><SquadMascot compact /></div><div className="cw-game__content"><span className="cw-kicker"><Sparkles /> Chọn một cách ứng xử</span><h2>{challenges[step].scene}</h2><div className="cw-answer-list">{challenges[step].answers.map((item, index) => <button className={answer === index ? (item.safe ? "is-safe" : "is-think") : ""} onClick={() => choose(index)} key={item.text}><span>{String.fromCharCode(65 + index)}</span>{item.text}{answer === index && (item.safe ? <CheckCircle2 /> : <Heart />)}</button>)}</div>{chosen && <div className={`cw-feedback ${chosen.safe ? "cw-feedback--safe" : "cw-feedback--think"}`} aria-live="polite"><strong>{chosen.safe ? "Bạn vừa mở khóa một kỹ năng an toàn!" : "Mình cùng nghĩ thêm một chút nhé"}</strong><p>{chosen.feedback}</p><div><button onClick={() => setAnswer(null)}><RotateCcw /> Chọn lại</button>{chosen.safe && <button onClick={next}>Tình huống tiếp <ArrowRight /></button>}</div></div>}</div></article>
       </section>
     </>
@@ -238,7 +257,7 @@ function VoiceScreen() {
   return (
     <>
       <PageHero number="04" label="Điều mình muốn nói" title="Góc lên tiếng" copy="Một góc nhật ký nhẹ nhàng để bạn sắp xếp cảm xúc và chuẩn bị cách mở lời. Nội dung bạn gõ ở đây không được gửi hoặc lưu lại." tone="mint" />
-      <section className="cw-section cw-shell"><div className="cw-privacy-note"><LockKeyhole /><div><strong>Góc riêng tư trong phiên hiện tại</strong><span>Website không lưu câu chuyện bạn nhập và không có ai nhận được nội dung này.</span></div></div>
+      <section className="cw-section cw-shell"><div className="cw-voice-how"><div><span>1</span><strong>Chọn câu chuyện</strong><p>Chuyện của bạn hoặc điều bạn chứng kiến.</p></div><div><span>2</span><strong>Gọi tên cảm xúc</strong><p>Không có cảm xúc nào là “sai”.</p></div><div><span>3</span><strong>Chuẩn bị mở lời</strong><p>Sao chép câu gợi ý để kể với người lớn.</p></div></div><div className="cw-privacy-note"><LockKeyhole /><div><strong>Góc riêng tư trong phiên hiện tại</strong><span>Website không lưu câu chuyện bạn nhập và không có ai nhận được nội dung này.</span></div></div>
         <div className="cw-journal"><div className="cw-journal__spiral" aria-hidden="true">{Array.from({length: 10}).map((_, i) => <i key={i} />)}</div><div className="cw-journal__content"><div className="cw-journal__head"><div><span>Nhật ký của mình</span><h2>Mình muốn kể...</h2></div><SquadMascot compact listening /></div><div className="cw-mode"><button className={mode === "mine" ? "is-active" : ""} onClick={() => setMode("mine")}><Heart /> Chuyện của mình</button><button className={mode === "witness" ? "is-active" : ""} onClick={() => setMode("witness")}><Users /> Chuyện mình chứng kiến</button></div><label className="cw-label">Bây giờ bạn đang cảm thấy thế nào?</label><div className="cw-emotions">{emotions.map((item) => <button className={emotion === item ? "is-active" : ""} onClick={() => setEmotion(item)} key={item}>{item}</button>)}</div><label className="cw-label" htmlFor="voice-story">Bạn có thể ghi lại vài điều đang nghĩ</label><textarea id="voice-story" value={story} onChange={(event) => setStory(event.target.value)} maxLength={600} placeholder="Chuyện đã xảy ra như thế nào? Bạn đang mong điều gì xảy ra tiếp theo?" /><div className="cw-word-count">{story.length} / 600 · chỉ hiển thị trên thiết bị của bạn trong lúc này</div><div className="cw-script"><span><MessageCircleHeart /> Gợi ý mở lời</span><p>“{script}”</p><button onClick={copy}>{copied ? <Check /> : <Copy />}{copied ? "Đã sao chép" : "Sao chép câu gợi ý"}</button></div></div></div>
         <div className="cw-voice-next"><div><span>Đã sẵn sàng kể với ai đó?</span><h2>Chọn một người lớn khiến bạn cảm thấy an toàn.</h2></div><Link className="cw-button cw-button--primary" href="/tim-ho-tro">Đến Trạm an toàn <ArrowRight /></Link></div>
       </section>
@@ -270,5 +289,23 @@ function Footer() {
 }
 
 export function CuteExperience({ screen }: { screen: Screen }) {
+  useEffect(() => {
+    const nodes = document.querySelectorAll<HTMLElement>(".cw-reveal");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      nodes.forEach((node) => node.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [screen]);
+
   return <div className="cw-root"><a className="cw-skip" href="#cute-main">Đi tới nội dung chính</a><Header screen={screen} /><main id="cute-main">{screen === "home" && <HomeScreen />}{screen === "recognize" && <RecognizeScreen />}{screen === "challenge" && <ChallengeScreen />}{screen === "voice" && <VoiceScreen />}{screen === "safety" && <SafetyScreen />}</main><Footer /><BottomNav screen={screen} /></div>;
 }
