@@ -11,18 +11,20 @@ import {
   Clipboard,
   Cloud,
   Copy,
+  Gamepad2,
   Heart,
   HeartHandshake,
   Home,
+  Layers3,
   Menu,
   MessageCircleHeart,
   Phone,
-  RotateCcw,
   School,
   ShieldCheck,
   Sparkles,
   Star,
   Users,
+  Video,
   Wifi,
   X,
 } from "lucide-react";
@@ -210,49 +212,47 @@ function RecognizeScreen() {
   );
 }
 
-type Challenge = { label: string; scene: string; answers: { text: string; safe: boolean; feedback: string }[] };
-const challenges: Challenge[] = [
-  { label: "Trong lớp", scene: "Nếu thấy một bạn bị trêu chọc trong lớp, bạn sẽ làm gì?", answers: [
-    { text: "Cười theo vì sợ bị chú ý", safe: false, feedback: "Cười theo có thể khiến bạn ấy thấy cô đơn hơn. Bạn có thể không tham gia và tìm người giúp." },
-    { text: "Hỏi han bạn và báo người lớn tin cậy", safe: true, feedback: "Đúng hướng rồi! Bạn vừa ở bên người bị tổn thương và đưa sự việc đến người có thể giúp." },
-    { text: "Tự mình đánh nhau để bảo vệ bạn", safe: false, feedback: "Ý muốn bảo vệ rất đáng quý, nhưng đánh nhau có thể khiến cả hai gặp nguy hiểm." },
-  ]},
-  { label: "Nhóm chat", scene: "Một ảnh chế khiến bạn cùng lớp xấu hổ đang bị chia sẻ. Bạn sẽ làm gì?", answers: [
-    { text: "Dừng chia sẻ, lưu bằng chứng và hỏi thăm bạn", safe: true, feedback: "Lựa chọn an toàn! Bạn đã ngăn nội dung lan rộng và cho người bạn ấy biết họ không đơn độc." },
-    { text: "Chia sẻ riêng cho bạn thân xem", safe: false, feedback: "Chia sẻ riêng vẫn làm nội dung tiếp tục lan truyền. Hãy dừng vòng chia sẻ tại bạn." },
-    { text: "Bình luận xúc phạm người đăng", safe: false, feedback: "Tranh cãi gay gắt có thể làm sự việc leo thang. Hãy báo cáo nội dung và tìm người lớn." },
-  ]},
-  { label: "Giờ ra chơi", scene: "Một bạn thường xuyên bị cả nhóm cố tình bỏ lại một mình. Bạn sẽ làm gì?", answers: [
-    { text: "Mời bạn tham gia và hỏi thăm riêng", safe: true, feedback: "Một lời mời chân thành có thể tạo khác biệt. Hãy tiếp tục lắng nghe và cùng bạn tìm hỗ trợ." },
-    { text: "Kệ vì đó là chuyện của nhóm khác", safe: false, feedback: "Im lặng có thể khiến bạn ấy cô đơn hơn. Bạn không cần đối đầu, chỉ cần kết nối và tìm hỗ trợ." },
-    { text: "Hỏi trước cả lớp vì sao bạn bị ghét", safe: false, feedback: "Hỏi công khai có thể khiến bạn ấy xấu hổ. Hãy chọn một nơi riêng tư và nhẹ nhàng." },
-  ]},
-  { label: "Hành lang", scene: "Bạn thấy một bạn bị chặn đường và giật cặp sau giờ học. Bạn sẽ làm gì?", answers: [
-    { text: "Đứng ở nơi an toàn và gọi thầy cô gần nhất", safe: true, feedback: "Đúng hướng! Bạn ưu tiên an toàn và tìm người có trách nhiệm can thiệp ngay." },
-    { text: "Lao vào giằng co một mình", safe: false, feedback: "Bạn có ý muốn giúp, nhưng lao vào một mình có thể khiến cả hai gặp nguy hiểm hơn." },
-    { text: "Quay video rồi đăng lên nhóm lớp", safe: false, feedback: "Việc đăng video có thể làm người bị bắt nạt tổn thương thêm. Hãy báo người lớn và chỉ lưu bằng chứng khi an toàn." },
-  ]},
-  { label: "Tài khoản ẩn danh", scene: "Một tài khoản lạ liên tục nhắn tin đe dọa bạn cùng lớp. Bạn sẽ làm gì?", answers: [
-    { text: "Khuyên bạn không trả lời, lưu bằng chứng và báo người lớn", safe: true, feedback: "Lựa chọn an toàn! Dừng tương tác, lưu bằng chứng và tìm người lớn giúp xử lý." },
-    { text: "Dùng tài khoản khác để đe dọa lại", safe: false, feedback: "Trả đũa có thể làm tình huống leo thang và khiến việc hỗ trợ khó hơn." },
-    { text: "Xin mật khẩu để tự đăng nhập xử lý", safe: false, feedback: "Không nên chia sẻ mật khẩu. Hãy dùng công cụ báo cáo của nền tảng và nhờ người lớn hỗ trợ." },
-  ]},
+type PracticeModule = "games" | "cards" | "video";
+
+const flipCards = [
+  { tag: "Trong lớp", front: "Một bạn thường xuyên bị chê ngoại hình trước lớp. Mình có thể giúp thế nào?", back: "Không cười theo. Hãy hỏi thăm bạn ở nơi riêng tư và cùng bạn tìm giáo viên đáng tin cậy." },
+  { tag: "Nhóm chat", front: "Có người gửi ảnh chế giễu một bạn trong nhóm lớp. Việc đầu tiên nên làm là gì?", back: "Dừng chia sẻ, không bình luận hùa theo. Lưu bằng chứng nếu an toàn và báo cáo nội dung." },
+  { tag: "Sân trường", front: "Một bạn bị chặn đường và giật cặp. Mình có nên lao vào một mình không?", back: "Không. Hãy giữ khoảng cách an toàn, gọi thầy cô hoặc người lớn gần nhất đến can thiệp." },
+  { tag: "Lắng nghe", front: "Bạn nói: “Đừng kể với ai nhé”. Mình nên trả lời thế nào?", back: "Hãy nói rằng bạn tôn trọng bạn ấy, nhưng nếu có nguy hiểm thì cần cùng tìm một người lớn để được bảo vệ." },
+  { tag: "Trực tuyến", front: "Một tài khoản lạ liên tục gửi lời đe dọa. Có nên nhắn lại để tranh cãi không?", back: "Không trả đũa. Chặn tài khoản, lưu tin nhắn, dùng công cụ báo cáo và tìm người lớn hỗ trợ." },
+  { tag: "Lên tiếng", front: "Nếu người lớn đầu tiên chưa lắng nghe, mình nên làm gì?", back: "Tiếp tục tìm một người lớn khác mà mình tin cậy. Bạn xứng đáng được lắng nghe và bảo vệ." },
 ];
 
 function PracticeScreen() {
-  const [step, setStep] = useState(0);
-  const [answer, setAnswer] = useState<number | null>(null);
-  const [learned, setLearned] = useState<number[]>([]);
-  const chosen = answer === null ? null : challenges[step].answers[answer];
-  const choose = (index: number) => { setAnswer(index); if (challenges[step].answers[index].safe) setLearned((items) => items.includes(step) ? items : [...items, step]); };
-  const next = () => { setStep((step + 1) % challenges.length); setAnswer(null); };
+  const [module, setModule] = useState<PracticeModule>("games");
+  const [cardIndex, setCardIndex] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+  const [seenCards, setSeenCards] = useState<number[]>([]);
+  const showCard = (index: number) => { setCardIndex(index); setFlipped(false); };
+  const flipCard = () => {
+    setFlipped((current) => !current);
+    setSeenCards((items) => items.includes(cardIndex) ? items : [...items, cardIndex]);
+  };
   return (
     <>
-      <PageHero number="04" label="Nếu là bạn thì sao?" title="Luyện tập tình huống" copy="Chọn cách ứng xử, xem phản hồi và thử lại nếu muốn. Không có điểm trừ hay xếp hạng — mục tiêu là luyện phản xạ an toàn." tone="pink" />
-      <section className="cw-practice-warmup"><div className="cw-shell"><MascotSticker label="Sai cũng không sao — mình thử lại nhé!" tone="yellow" pose="cheer" /><div className="cw-practice-skills"><span><ShieldCheck /> Giữ an toàn</span><span><HeartHandshake /> Ở bên bạn</span><span><Users /> Tìm người lớn</span></div><p>Mỗi lựa chọn đều có giải thích. Hãy đọc phản hồi để hiểu <strong>vì sao</strong> một hành động an toàn hoặc chưa phù hợp.</p></div></section>
-      <section className="cw-section cw-shell"><div className="cw-challenge-progress"><div><span>Hành trình kỹ năng</span><strong>{learned.length} / {challenges.length} ngôi sao</strong></div><div>{challenges.map((_, index) => <i className={learned.includes(index) ? "is-done" : step === index ? "is-current" : ""} key={index}><Star /></i>)}</div></div>
-        {learned.length === challenges.length && <div className="cw-skill-badge" aria-live="polite"><span><Star /></span><div><strong>Huy hiệu “Bạn đồng hành an toàn”</strong><p>Bạn đã luyện đủ ba kỹ năng: không hùa theo, ở bên người bị tổn thương và tìm người lớn hỗ trợ.</p></div></div>}
-        <article className="cw-game"><div className="cw-game__art"><span className="cw-game__tag">Tình huống {step + 1}/{challenges.length} · {challenges[step].label}</span><div className="cw-game__scene"><span className="cw-game__window" /><span className="cw-game__desk" /><div className="cw-game__characters"><i /><i /><i /></div><span className="cw-game__bubble">Mình nên làm gì nhỉ?</span></div><SquadMascot compact /></div><div className="cw-game__content"><span className="cw-kicker"><Sparkles /> Chọn một cách ứng xử</span><h2>{challenges[step].scene}</h2><div className="cw-answer-list">{challenges[step].answers.map((item, index) => <button className={answer === index ? (item.safe ? "is-safe" : "is-think") : ""} onClick={() => choose(index)} key={item.text}><span>{String.fromCharCode(65 + index)}</span>{item.text}{answer === index && (item.safe ? <CheckCircle2 /> : <Heart />)}</button>)}</div>{chosen && <div className={`cw-feedback ${chosen.safe ? "cw-feedback--safe" : "cw-feedback--think"}`} aria-live="polite"><strong>{chosen.safe ? "Bạn vừa mở khóa một kỹ năng an toàn!" : "Mình cùng nghĩ thêm một chút nhé"}</strong><p>{chosen.feedback}</p><div><button onClick={() => setAnswer(null)}><RotateCcw /> Chọn lại</button>{chosen.safe && <button onClick={next}>Tình huống tiếp <ArrowRight /></button>}</div></div>}</div></article>
+      <PageHero number="04" label="Chọn cách bạn muốn luyện" title="Luyện tập tình huống" copy="Chơi nhanh trên Wayground, lật thẻ ghi nhớ hoặc xem video tình huống. Không chấm điểm và không xếp hạng — mục tiêu là luyện phản xạ an toàn." tone="pink" />
+      <section className="cw-practice-warmup"><div className="cw-shell"><MascotSticker label="Mỗi lần luyện là một lần mình tự tin hơn!" tone="yellow" pose="cheer" /><div className="cw-practice-skills"><span><Gamepad2 /> Trò chơi</span><span><Layers3 /> Thẻ lật</span><span><Video /> Video</span></div><p>Chọn một hoạt động phù hợp với thời gian và cách học của bạn. Bạn có thể quay lại đổi hoạt động bất cứ lúc nào.</p></div></section>
+      <section className="cw-section cw-shell cw-practice-hub">
+        <div className="cw-section-title cw-section-title--center"><span>Ba cách cùng luyện</span><h2>Hôm nay bạn muốn bắt đầu từ đâu?</h2><p>Mỗi hoạt động tập trung vào một kỹ năng: nhận biết, lựa chọn cách ứng xử và tìm người hỗ trợ.</p></div>
+        <div className="cw-practice-picker" role="tablist" aria-label="Chọn hoạt động luyện tập">
+          <button role="tab" aria-selected={module === "games"} className={module === "games" ? "is-active" : ""} onClick={() => setModule("games")}><span><Gamepad2 /></span><strong>Trò chơi</strong><small>Hai thử thách Wayground</small></button>
+          <button role="tab" aria-selected={module === "cards"} className={module === "cards" ? "is-active" : ""} onClick={() => setModule("cards")}><span><Layers3 /></span><strong>Thẻ lật</strong><small>6 tình huống ghi nhớ</small></button>
+          <button role="tab" aria-selected={module === "video"} className={module === "video" ? "is-active" : ""} onClick={() => setModule("video")}><span><Video /></span><strong>Video tình huống</strong><small>Quan sát và suy nghĩ</small></button>
+        </div>
+
+        {module === "games" && <div className="cw-practice-panel" role="tabpanel"><div className="cw-panel-heading"><span className="cw-kicker"><Gamepad2 /> Trò chơi tương tác</span><h2>Chọn một thử thách trên Wayground</h2><p>Trò chơi sẽ mở trong tab mới để có không gian chơi tốt hơn, đặc biệt trên điện thoại.</p></div><div className="cw-wayground-grid">
+          <article><div className="cw-game-sticker"><Star /><span>01</span></div><small>Thử thách khởi động · Mã 52569099</small><h3>Nhận biết và lên tiếng</h3><p>Ôn nhanh các dấu hiệu bắt nạt và chọn hành động an toàn trong những tình huống quen thuộc.</p><a href="https://wayground.com/join?gc=52569099&source=liveDashboard" target="_blank" rel="noreferrer">Mở trò chơi 1</a></article>
+          <article><div className="cw-game-sticker cw-game-sticker--mint"><Sparkles /><span>02</span></div><small>Thử thách tiếp sức · Mã 57713675</small><h3>Biết cách giúp bạn</h3><p>Luyện cách ở bên người bị tổn thương, không làm sự việc lan rộng và tìm đúng người hỗ trợ.</p><a href="https://wayground.com/join?gc=57713675&source=liveDashboard" target="_blank" rel="noreferrer">Mở trò chơi 2</a></article>
+        </div><div className="cw-external-note"><Wifi /><p><strong>Bạn sắp rời website này.</strong> Wayground sẽ mở ở một tab mới. Nếu mã tham gia hết hạn, hãy báo với giáo viên phụ trách.</p></div></div>}
+
+        {module === "cards" && <div className="cw-practice-panel cw-flashcard-panel" role="tabpanel"><div className="cw-panel-heading"><span className="cw-kicker"><Layers3 /> Bộ thẻ phản xạ an toàn</span><h2>Đoán trước, rồi lật thẻ để kiểm tra</h2><p>Không có đáp án bị chấm điểm. Hãy tự nghĩ một cách xử lý trước khi xem gợi ý.</p></div><div className="cw-flashcard-layout"><div><button className={`cw-flashcard ${flipped ? "is-flipped" : ""}`} onClick={flipCard} aria-pressed={flipped} aria-label={flipped ? "Lật về mặt tình huống" : "Lật thẻ để xem gợi ý"}><span className="cw-flashcard__inner"><span className="cw-flashcard__face cw-flashcard__front"><small>{flipCards[cardIndex].tag} · Thẻ {cardIndex + 1}/{flipCards.length}</small><i><MessageCircleHeart /></i><strong>{flipCards[cardIndex].front}</strong><em>Chạm để xem gợi ý</em></span><span className="cw-flashcard__face cw-flashcard__back"><small>Gợi ý an toàn</small><i><ShieldCheck /></i><strong>{flipCards[cardIndex].back}</strong><em>Chạm để xem lại tình huống</em></span></span></button><div className="cw-flashcard-controls"><button onClick={() => showCard((cardIndex - 1 + flipCards.length) % flipCards.length)} disabled={cardIndex === 0}>Thẻ trước</button><span>{seenCards.length}/{flipCards.length} thẻ đã xem</span><button onClick={() => showCard((cardIndex + 1) % flipCards.length)} disabled={cardIndex === flipCards.length - 1}>Thẻ tiếp theo</button></div></div><MascotSticker label={seenCards.length === flipCards.length ? "Bạn đã xem đủ bộ thẻ — tuyệt lắm!" : "Hãy nghĩ một chút trước khi lật nhé"} tone="mint" pose={seenCards.length === flipCards.length ? "cheer" : "think"} /></div></div>}
+
+        {module === "video" && <div className="cw-practice-panel cw-video-coming" role="tabpanel"><div className="cw-video-coming__art"><span><Video /></span><i /><i /><i /></div><div><span className="cw-kicker"><Video /> Video tình huống luyện tập</span><h2>Góc quan sát đang được chuẩn bị</h2><p>Khi có đường dẫn YouTube, video sẽ phát ngay tại đây cùng câu hỏi “Em sẽ làm gì?” và phần gợi ý sau khi xem.</p><div className="cw-coming-pill"><Sparkles /> Sắp cập nhật video</div><small>Website sẽ không tự động phát âm thanh.</small></div><MascotSticker label="Xem kỹ, nghĩ chậm và chọn cách an toàn" tone="pink" pose="listen" /></div>}
       </section>
     </>
   );
