@@ -85,6 +85,13 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
 .cw-mascot--compact .cw-mascot__bubble, .cw-mascot--compact .cw-mascot__spark { display: none; }
 .cw-mascot--listening img { transform: rotate(-2deg); }
 .cw-mascot.is-waving { animation: cw-wiggle .65s ease; }
+.cw-mascot-sticker { position: relative; width: 220px; min-height: 190px; display: grid; place-items: center; padding: 16px 16px 46px; overflow: hidden; border: 4px solid white; border-radius: 42% 58% 48% 52% / 52% 43% 57% 48%; background: var(--cw-lavender); box-shadow: var(--cw-shadow); transform: rotate(-2deg); }
+.cw-mascot-sticker--pink { background: var(--cw-pink); }
+.cw-mascot-sticker--mint { background: var(--cw-mint); }
+.cw-mascot-sticker--yellow { background: var(--cw-yellow); }
+.cw-mascot-sticker img { width: 190px; margin: -12px -20px -28px; filter: drop-shadow(0 12px 15px rgba(88,65,162,.13)); }
+.cw-mascot-sticker span { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 10px; padding: 9px 11px; border-radius: 15px; color: var(--cw-purple); background: white; font-size: 13px; font-weight: 900; line-height: 1.35; text-align: center; }
+.cw-mascot-sticker i { position: absolute; right: 12px; top: 10px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--cw-purple); font-style: normal; font-weight: 900; }
 .cw-tiny-note { position: absolute; z-index: 4; right: 3%; bottom: 7%; display: flex; align-items: center; gap: 9px; padding: 12px 15px; border-radius: 17px; color: #595574; background: white; box-shadow: var(--cw-soft-shadow); font-size: 11px; transform: rotate(3deg); }
 .cw-tiny-note svg { color: #e9769c; fill: var(--cw-pink); }
 .cw-tiny-note b { color: var(--cw-purple); }
@@ -201,6 +208,42 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
 .cw-recognize-note > div > span { color: var(--cw-purple); font-size: 13px; font-weight: 900; text-transform: uppercase; }
 .cw-recognize-note h2 { margin: 6px 0; font-family: "Baloo 2",sans-serif; font-size: 31px; }
 .cw-recognize-note p { margin: 0; color: var(--cw-muted); font-size: 16px; line-height: 1.65; }
+.cw-memory-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; margin-top: 20px; }
+.cw-memory-strip article { display: grid; grid-template-columns: auto 1fr; gap: 13px; padding: 20px; border-radius: 21px; background: white; box-shadow: var(--cw-soft-shadow); }
+.cw-memory-strip article > span { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: var(--cw-lavender); font-size: 23px; }
+.cw-memory-strip article:nth-child(2) > span { background: var(--cw-yellow); }
+.cw-memory-strip article:nth-child(3) > span { background: var(--cw-mint); }
+.cw-memory-strip strong { color: var(--cw-purple); font-size: 17px; }
+.cw-memory-strip p { margin: 4px 0 0; color: var(--cw-muted); font-size: 14px; line-height: 1.55; }
+
+.cw-help-story { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 32px; margin-top: 28px; padding: 32px; border: 1px solid rgba(155,128,203,.12); border-radius: 28px; background: linear-gradient(135deg,#fff3f8,#f5efff); box-shadow: var(--cw-soft-shadow); }
+.cw-help-story h2 { margin: 14px 0 9px; color: var(--cw-ink); font-family: "Baloo 2",sans-serif; font-size: clamp(28px,3.4vw,43px); line-height: 1.1; }
+.cw-help-story p { margin: 0; color: var(--cw-muted); font-size: 16px; line-height: 1.65; }
+
+.cw-practice-warmup { padding: 34px 0; background: #fff3f7; }
+.cw-practice-warmup .cw-shell { display: grid; grid-template-columns: auto 1fr; gap: 18px 34px; align-items: center; }
+.cw-practice-warmup .cw-mascot-sticker { grid-row: 1/3; width: 190px; min-height: 170px; }
+.cw-practice-skills { display: flex; flex-wrap: wrap; gap: 9px; }
+.cw-practice-skills span { display: inline-flex; align-items: center; gap: 7px; padding: 10px 13px; border-radius: 999px; color: var(--cw-purple); background: white; box-shadow: var(--cw-soft-shadow); font-size: 14px; font-weight: 900; }
+.cw-practice-skills svg { width: 18px; }
+.cw-practice-warmup p { max-width: 780px; margin: 0; color: var(--cw-muted); font-size: 16px; line-height: 1.65; }
+
+.cw-pocket-kit { display: grid; grid-template-columns: 1.1fr 1fr auto; align-items: center; gap: 28px; margin-top: 30px; padding: 32px; border-radius: 29px; background: linear-gradient(135deg,var(--cw-blue),#f7f3ff); box-shadow: var(--cw-soft-shadow); }
+.cw-pocket-kit h2 { margin: 14px 0 8px; font-family: "Baloo 2",sans-serif; font-size: 34px; line-height: 1.08; }
+.cw-pocket-kit p { margin: 0; color: var(--cw-muted); font-size: 16px; line-height: 1.6; }
+.cw-pocket-kit ul { list-style: none; display: grid; gap: 10px; padding: 0; margin: 0; }
+.cw-pocket-kit li { display: flex; align-items: center; gap: 9px; padding: 11px 13px; border-radius: 14px; background: white; font-size: 14px; font-weight: 750; }
+.cw-pocket-kit li svg { flex: 0 0 auto; width: 18px; color: var(--cw-purple); }
+.cw-pocket-kit .cw-mascot-sticker { width: 190px; min-height: 175px; }
+
+.cw-support-script { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 30px; margin-top: 34px; padding: 32px; border-radius: 29px; background: linear-gradient(135deg,#fff5d4,#fff9ec); box-shadow: var(--cw-soft-shadow); }
+.cw-support-script h2 { margin: 14px 0 12px; font-family: "Baloo 2",sans-serif; font-size: 34px; }
+.cw-support-role-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-support-role-tabs button { min-height: 43px; padding: 0 14px; border: 1px solid #ddd4ef; border-radius: 999px; color: var(--cw-muted); background: white; font-size: 14px; font-weight: 800; cursor: pointer; }
+.cw-support-role-tabs button.is-active { color: white; border-color: var(--cw-purple); background: var(--cw-purple); }
+.cw-support-script blockquote { margin: 16px 0; padding: 18px; border-left: 4px solid var(--cw-purple); border-radius: 0 17px 17px 0; color: #514c65; background: white; font-size: 17px; font-weight: 700; line-height: 1.65; }
+.cw-copy-script { display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; color: var(--cw-purple); background: none; font-weight: 900; cursor: pointer; }
+.cw-copy-script svg { width: 18px; }
 
 .cw-topic-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
 .cw-topic { position: relative; min-height: 300px; display: flex; flex-direction: column; align-items: flex-start; padding: 25px; text-align: left; border: 1px solid rgba(88,65,162,.08); border-radius: 25px; color: var(--cw-ink); box-shadow: var(--cw-soft-shadow); cursor: pointer; transition: .25s ease; }
@@ -488,6 +531,7 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
   .cw-poster-modal img { width: 100%; max-height: none; }
   .cw-recognize-note { grid-template-columns: 1fr; padding: 24px; }
   .cw-recognize-note .cw-mascot { justify-self: center; margin: -65px 0 -25px; }
+  .cw-memory-strip { grid-template-columns: 1fr; }
   .cw-topic-grid, .cw-contact-grid, .cw-safety-steps { grid-template-columns: 1fr; }
   .cw-topic { min-height: 245px; }
   .cw-compare-card { grid-template-columns: 1fr; padding: 27px; }
@@ -499,6 +543,10 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
   .cw-next { align-items: flex-start; flex-direction: column; }
   .cw-help-principles, .cw-guide-steps, .cw-do-dont, .cw-handbook-grid { grid-template-columns: 1fr; }
   .cw-help-principles article { min-height: 245px; }
+  .cw-help-story, .cw-practice-warmup .cw-shell, .cw-pocket-kit, .cw-support-script { grid-template-columns: 1fr; }
+  .cw-help-story .cw-mascot-sticker, .cw-practice-warmup .cw-mascot-sticker, .cw-pocket-kit .cw-mascot-sticker, .cw-support-script .cw-mascot-sticker { justify-self: center; }
+  .cw-practice-warmup .cw-mascot-sticker { grid-row: auto; }
+  .cw-help-story, .cw-pocket-kit, .cw-support-script { padding: 24px 20px; }
   .cw-guide-section { padding-block: 78px; }
   .cw-guide-tabs { grid-template-columns: 1fr; }
   .cw-guide-steps article { min-height: 150px; }
