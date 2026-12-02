@@ -8,10 +8,9 @@ import {
   Copy,
   ExternalLink,
   Gamepad2,
-  HelpCircle,
   Layers3,
-  RotateCw,
   RotateCcw,
+  RotateCw,
   Sparkles,
   Star,
   Video,
@@ -20,7 +19,6 @@ import {
 import { useEffect, useState } from "react";
 import {
   flipCards,
-  quickQuizScenarios,
   videoScenarios,
   waygroundGames,
 } from "@/lib/content";
@@ -28,15 +26,11 @@ import { copyTextToClipboard } from "@/lib/utils";
 import { MascotSticker, PageHero } from "./layout-chrome";
 import { VideoPlaylist } from "./video-playlist";
 
-type PracticeModule = "games" | "quiz" | "cards" | "video";
+type PracticeModule = "games" | "cards" | "video";
 type CardFilter = "all" | "traditional" | "online";
 
 export function PracticeScreen() {
   const [module, setModule] = useState<PracticeModule>("games");
-
-  // Thử xử lý nhanh (5 tình huống tại chỗ)
-  const [quizIndex, setQuizIndex] = useState(0);
-  const [selectedOptions, setSelectedOptions] = useState<Record<string, number>>({});
 
   // Bộ 10 thẻ lật tình huống
   const [cardFilter, setCardFilter] = useState<CardFilter>("all");
@@ -94,16 +88,6 @@ export function PracticeScreen() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [module, cardIndex, filteredCards.length]);
 
-  const currentQuiz = quickQuizScenarios[quizIndex];
-  const chosenIndex = selectedOptions[currentQuiz.id];
-  const chosenOption = chosenIndex !== undefined ? currentQuiz.options[chosenIndex] : undefined;
-  const completedQuizCount = Object.keys(selectedOptions).length;
-
-  const resetQuiz = () => {
-    setQuizIndex(0);
-    setSelectedOptions({});
-  };
-
   const copyGameCode = async (code: string) => {
     const copied = await copyTextToClipboard(code);
     if (copied) {
@@ -118,7 +102,7 @@ export function PracticeScreen() {
         number="03"
         label="Chọn cách bạn muốn luyện"
         title="Luyện tập tình huống"
-        copy="Chơi nhanh trên Wayground, thử xử lý tình huống tại chỗ, lật thẻ ghi nhớ hoặc xem video tình huống. Không chấm điểm và không xếp hạng — mục tiêu là luyện phản xạ an toàn."
+        copy="Chơi nhanh trên Wayground, lật 10 thẻ tình huống hoặc xem video tình huống. Không chấm điểm và không xếp hạng — mục tiêu là luyện phản xạ an toàn."
         tone="pink"
       />
       <section className="cw-practice-warmup">
@@ -127,9 +111,6 @@ export function PracticeScreen() {
           <div className="cw-practice-skills">
             <span>
               <Gamepad2 /> Trò chơi
-            </span>
-            <span>
-              <HelpCircle /> Xử lý nhanh
             </span>
             <span>
               <Layers3 /> {flipCards.length} Thẻ lật
@@ -144,7 +125,7 @@ export function PracticeScreen() {
 
       <section className="cw-section cw-shell cw-practice-hub">
         <div className="cw-section-title cw-section-title--center">
-          <span>Bốn cách cùng luyện</span>
+          <span>Ba cách cùng luyện</span>
           <h2>Hôm nay bạn muốn bắt đầu từ đâu?</h2>
           <p>Mỗi hoạt động tập trung vào một kỹ năng: nhận biết, lựa chọn cách ứng xử và tìm người hỗ trợ.</p>
         </div>
@@ -162,19 +143,6 @@ export function PracticeScreen() {
             </span>
             <strong>Trò chơi</strong>
             <small>Hai thử thách Wayground</small>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={module === "quiz"}
-            className={module === "quiz" ? "is-active" : ""}
-            onClick={() => setModule("quiz")}
-          >
-            <span>
-              <HelpCircle />
-            </span>
-            <strong>Thử xử lý nhanh</strong>
-            <small>{quickQuizScenarios.length} tình huống tại chỗ</small>
           </button>
           <button
             type="button"
@@ -247,106 +215,6 @@ export function PracticeScreen() {
                 báo với giáo viên phụ trách.
               </p>
             </div>
-          </div>
-        )}
-
-        {module === "quiz" && (
-          <div className="cw-practice-panel" role="tabpanel">
-            <div className="cw-quiz-header">
-              <div className="cw-panel-heading" style={{ marginBottom: 0 }}>
-                <span className="cw-kicker">
-                  <HelpCircle /> Thử xử lý nhanh · Không chấm điểm
-                </span>
-                <h2>Nếu là bạn, bạn chọn cách nào?</h2>
-              </div>
-              <div className="cw-quiz-dots" aria-label="Danh sách tình huống">
-                {quickQuizScenarios.map((scenario, index) => {
-                  const answered = selectedOptions[scenario.id] !== undefined;
-                  return (
-                    <button
-                      type="button"
-                      key={scenario.id}
-                      className={`${index === quizIndex ? "is-current" : ""} ${answered ? "is-done" : ""}`}
-                      onClick={() => setQuizIndex(index)}
-                      aria-label={`Tình huống ${index + 1}: ${scenario.title}`}
-                    >
-                      {index + 1}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="cw-quiz-card">
-              <div className="cw-quiz-situation">
-                <span>
-                  {currentQuiz.tag} · Tình huống {quizIndex + 1}/{quickQuizScenarios.length}
-                </span>
-                <h3>{currentQuiz.title}</h3>
-                <p>{currentQuiz.situation}</p>
-                <div className="cw-quiz-options">
-                  {currentQuiz.options.map((option, index) => {
-                    const isSelected = chosenIndex === index;
-                    const stateClass = isSelected ? (option.safe ? "is-safe" : "is-think") : "";
-                    return (
-                      <button
-                        type="button"
-                        key={option.label}
-                        className={stateClass}
-                        onClick={() => setSelectedOptions((prev) => ({ ...prev, [currentQuiz.id]: index }))}
-                        aria-pressed={isSelected}
-                      >
-                        <span>{String.fromCharCode(65 + index)}</span>
-                        <strong>{option.label}</strong>
-                        {isSelected && (option.safe ? <CheckCircle2 /> : <Sparkles />)}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="cw-quiz-side">
-                {chosenOption ? (
-                  <div className={`cw-quiz-feedback ${chosenOption.safe ? "cw-quiz-feedback--safe" : "cw-quiz-feedback--think"}`}>
-                    <strong>{chosenOption.safe ? "Lựa chọn an toàn!" : "Mình thử nghĩ lại một chút nhé"}</strong>
-                    <p>{chosenOption.feedback}</p>
-                    <div className="cw-quiz-takeaway">Ghi nhớ: {currentQuiz.takeaway}</div>
-                  </div>
-                ) : (
-                  <MascotSticker label="Chạm vào một phương án để nghe Mây & Sao chia sẻ nhé" tone="lavender" pose="think" />
-                )}
-              </div>
-            </div>
-
-            <div className="cw-quiz-nav">
-              <button
-                type="button"
-                onClick={() => setQuizIndex((i) => Math.max(0, i - 1))}
-                disabled={quizIndex === 0}
-              >
-                <ArrowLeft /> Tình huống trước
-              </button>
-              <span>
-                Đã thử {completedQuizCount}/{quickQuizScenarios.length} tình huống
-              </span>
-              <button
-                type="button"
-                className="is-primary"
-                onClick={() => setQuizIndex((i) => Math.min(quickQuizScenarios.length - 1, i + 1))}
-                disabled={quizIndex === quickQuizScenarios.length - 1}
-              >
-                Tình huống tiếp <ArrowRight />
-              </button>
-            </div>
-
-            {completedQuizCount === quickQuizScenarios.length && (
-              <div className="cw-quiz-complete">
-                <strong>Bạn đã hoàn thành cả {quickQuizScenarios.length} tình huống luyện tập!</strong>
-                <button type="button" className="cw-flashcard-reset" style={{ marginTop: 0 }} onClick={resetQuiz}>
-                  <RotateCcw /> Thử lại từ đầu
-                </button>
-              </div>
-            )}
           </div>
         )}
 

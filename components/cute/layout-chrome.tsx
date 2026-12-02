@@ -280,8 +280,8 @@ export function Footer() {
           ))}
         </nav>
         <p className="cw-footer__note">
-          Mô hình giáo dục “Bạn lên tiếng” — Cùng xây dựng trường học an toàn, thân thiện. Khi cần hỗ trợ khẩn cấp, hãy
-          liên hệ người lớn tin cậy hoặc gọi Tổng đài 111.
+          Mô hình giáo dục “Bạn lên tiếng” — Cùng xây dựng trường học an toàn, thân thiện. Khi cần hỗ trợ, hãy gửi Hộp
+          thư số hoặc liên hệ ngay người lớn đáng tin cậy.
         </p>
       </div>
     </footer>

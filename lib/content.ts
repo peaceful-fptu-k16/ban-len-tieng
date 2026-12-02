@@ -42,6 +42,7 @@ export const ASSETS = {
     src: "/assets/ho-tro-mo-hinh-ban-len-tieng.webp",
     width: 1024,
     height: 951,
+    alt: "Mô hình Bạn lên tiếng — Cùng nhau nói không với bắt nạt!",
   },
   safetyPosterProcess: {
     src: "/assets/ho-tro-quy-trinh-hoat-dong.webp",
@@ -219,16 +220,6 @@ export const waygroundGames = [
 
 export const safetyPosters = [
   {
-    id: "model" as const,
-    badge: "Giới thiệu mô hình",
-    tone: "lavender" as const,
-    title: "Mô hình “Bạn lên tiếng”",
-    copy: "Mục đích, đối tượng và 3 nhiệm vụ cốt lõi: Đồng hành – Kết nối – Tôn trọng.",
-    src: ASSETS.safetyPosterModel.src,
-    width: ASSETS.safetyPosterModel.width,
-    height: ASSETS.safetyPosterModel.height,
-  },
-  {
     id: "process" as const,
     badge: "Quy trình 3 bước",
     tone: "pink" as const,
@@ -247,147 +238,6 @@ export const safetyPosters = [
     src: ASSETS.safetyPosterMembers.src,
     width: ASSETS.safetyPosterMembers.width,
     height: ASSETS.safetyPosterMembers.height,
-  },
-];
-
-export interface QuickQuizScenario {
-  id: string;
-  tag: string;
-  title: string;
-  situation: string;
-  options: {
-    label: string;
-    safe: boolean;
-    feedback: string;
-  }[];
-  takeaway: string;
-}
-
-export const quickQuizScenarios: QuickQuizScenario[] = [
-  {
-    id: "nickname",
-    tag: "Trong lớp",
-    title: "Biệt danh gây tổn thương",
-    situation:
-      "Mỗi lần An đứng dậy phát biểu, vài bạn lại đồng thanh gọi An bằng biệt danh gắn với ngoại hình. An cúi mặt và không dám giơ tay nữa.",
-    options: [
-      {
-        label: "Cười nhẹ cho qua vì nghĩ cả lớp chỉ đang đùa cho vui.",
-        safe: false,
-        feedback: "Khi có người thấy tổn thương và bị lặp lại nhiều lần, đó không còn là đùa vui nữa. Sự im lặng dễ khiến nhóm trêu chọc tiếp tục.",
-      },
-      {
-        label: "Không hùa theo, sau giờ học hỏi thăm An và cùng An báo giáo viên chủ nhiệm.",
-        safe: true,
-        feedback: "Tuyệt vời! Bạn vừa không tiếp tay cho lời trêu chọc, vừa giúp An thấy mình không đơn độc và kết nối với người lớn có trách nhiệm.",
-      },
-      {
-        label: "Đặt biệt danh ngược lại để trêu nhóm kia cho bỏ tức.",
-        safe: false,
-        feedback: "Trả đũa bằng lời nói dễ làm sự việc căng thẳng hơn và khiến chính bạn cũng bị cuốn vào vòng xoáy gây tổn thương.",
-      },
-    ],
-    takeaway: "Nguyên tắc 3B: Không cười theo, ở bên bạn và báo thầy cô.",
-  },
-  {
-    id: "group-chat",
-    tag: "Nhóm chat lớp",
-    title: "Ảnh chế lan truyền trong nhóm",
-    situation:
-      "Một bạn gửi ảnh chụp lén dáng ngủ gật của Minh kèm chú thích châm chọc vào nhóm chat lớp, rồi nhiều người thả biểu tượng cười.",
-    options: [
-      {
-        label: "Lưu lại ảnh chụp màn hình nếu an toàn, không thả cảm xúc và nhắn riêng động viên Minh.",
-        safe: true,
-        feedback: "Rất tỉnh táo! Bạn giữ bằng chứng cần thiết, ngắt sự lan truyền và cho Minh biết vẫn có bạn đứng về phía mình.",
-      },
-      {
-        label: "Chuyển tiếp bức ảnh sang nhóm bạn thân khác để kể lại.",
-        safe: false,
-        feedback: "Dù chỉ để kể chuyện, việc chuyển tiếp khiến hình ảnh gây tổn thương lan rộng hơn và khó kiểm soát.",
-      },
-      {
-        label: "Nhắn vào nhóm mắng tay đôi với người đăng ảnh ngay lập tức.",
-        safe: false,
-        feedback: "Tranh cãi tay đôi trong nhóm chat dễ biến thành công kích tập thể. Hãy báo giáo viên hoặc quản trị nhóm để xử lý an toàn.",
-      },
-    ],
-    takeaway: "Trên mạng: Không like, không share, lưu bằng chứng và báo người lớn.",
-  },
-  {
-    id: "group-work",
-    tag: "Hoạt động nhóm",
-    title: "Cố tình gạt bạn ra khỏi nhóm",
-    situation:
-      "Khi thầy giao làm dự án nhóm 4 người, một nhóm nhỏ thì thầm và bảo Lan: “Nhóm đủ rồi, bạn tự đi xin thầy làm một mình đi”, dù thực tế mới có 3 người.",
-    options: [
-      {
-        label: "Nhường nhịn đứng ngoài vì sợ mất lòng các bạn trong nhóm.",
-        safe: false,
-        feedback: "Cố tình cô lập một bạn khỏi tập thể là một dạng bắt nạt quan hệ. Im lặng sẽ khiến người bị gạt ra cảm thấy tự ti.",
-      },
-      {
-        label: "Mời Lan vào nhóm mình hoặc trao đổi riêng với thầy để thầy sắp xếp lại công bằng.",
-        safe: true,
-        feedback: "Rất ấm áp và công bằng! Một lời mời đúng lúc hoặc nhờ thầy cô điều phối sẽ bảo vệ Lan khỏi bị cô lập.",
-      },
-      {
-        label: "Quay clip thái độ của nhóm đó đăng lên story để mọi người đánh giá.",
-        safe: false,
-        feedback: "Đăng lên mạng xã hội có thể làm tình hình tệ hơn và xâm phạm quyền riêng tư. Hãy xử lý trực tiếp với thầy cô.",
-      },
-    ],
-    takeaway: "Cô lập có chủ đích cũng là bắt nạt — lời mời kịp thời có sức mạnh rất lớn.",
-  },
-  {
-    id: "school-yard",
-    tag: "Sân trường",
-    title: "Chặn đường xin tiền ăn vặt",
-    situation:
-      "Giờ ra về ở góc hành lang vắng, bạn thấy hai học sinh lớp lớn hơn đang chắn lối và đòi lấy tiền của một bạn khối 6.",
-    options: [
-      {
-        label: "Chạy thẳng vào giữa để kéo bạn nhỏ ra một mình.",
-        safe: false,
-        feedback: "Lao vào đối đầu trực diện khi đối phương đông hơn có thể khiến cả bạn và em nhỏ gặp nguy hiểm thể chất.",
-      },
-      {
-        label: "Giữ khoảng cách an toàn, gọi ngay thầy cô, bác bảo vệ hoặc phòng giám thị gần nhất.",
-        safe: true,
-        feedback: "Chính xác! An toàn của bản thân luôn là ưu tiên số một. Gọi người lớn có thẩm quyền gần nhất là cách can thiệp hiệu quả nhất.",
-      },
-      {
-        label: "Đứng lại xem cho biết rồi mai kể với các bạn cùng bàn.",
-        safe: false,
-        feedback: "Đứng xem làm bạn nhỏ thêm sợ hãi và không nhận được sự giúp đỡ kịp thời lúc đang nguy hiểm.",
-      },
-    ],
-    takeaway: "Không tự đối đầu một mình — tìm người lớn gần nhất ngay lập tức.",
-  },
-  {
-    id: "after-school",
-    tag: "Khi lên tiếng",
-    title: "Người lớn đầu tiên chưa hiểu hết",
-    situation:
-      "Bạn lấy hết can đảm kể chuyện bị nhắn tin đe dọa với một người thân, nhưng người đó bận nên chỉ bảo: “Chắc bạn đùa thôi, kệ đi con”.",
-    options: [
-      {
-        label: "Tin rằng chuyện này không đáng kể và giấu kín từ đó trở đi.",
-        safe: false,
-        feedback: "Cảm giác bất an của bạn là thật và xứng đáng được lắng nghe. Nếu bỏ qua, hành vi đe dọa có thể leo thang.",
-      },
-      {
-        label: "Tìm một người lớn khác đáng tin cậy như giáo viên chủ nhiệm, chuyên viên tư vấn học đường hoặc gọi Tổng đài 111.",
-        safe: true,
-        feedback: "Thật dũng cảm! Nếu người đầu tiên chưa kịp lắng nghe, hãy tiếp tục gõ cửa một người lớn khác trong Vòng tròn an toàn của bạn.",
-      },
-      {
-        label: "Nhắn tin đe dọa lại để chứng minh mình không dễ bị bắt nạt.",
-        safe: false,
-        feedback: "Nhắn trả đũa khiến mọi thứ phức tạp hơn và làm bạn mất đi bằng chứng trong sạch khi cần nhà trường hỗ trợ.",
-      },
-    ],
-    takeaway: "Nếu người đầu tiên chưa lắng nghe, bạn luôn có quyền tìm một người lớn khác.",
   },
 ];
 
@@ -723,7 +573,7 @@ export const videoScenarios: VideoScenario[] = [
     guidance: [
       "Không im lặng bỏ cuộc — cảm giác bất an của bạn xứng đáng được lắng nghe.",
       "Tiếp tục tìm một người lớn khác tin cậy (giáo viên khác, tư vấn học đường, cha mẹ).",
-      "Ghi nhớ Tổng đài Quốc gia Bảo vệ Trẻ em 111 luôn miễn phí 24/7.",
+      "Gửi chia sẻ qua Hộp thư số của Nhóm “Bạn Lên Tiếng” hoặc báo trực tiếp với nhà trường.",
     ],
   },
 ];
@@ -741,6 +591,57 @@ export function getYouTubeThumbnail(url: string): string | null {
   const id = extractYouTubeId(url);
   return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
 }
+
+export const HANDBOOK_PDF = {
+  src: "/assets/cam-nang-ban-len-tieng.pdf",
+  downloadName: "Cam-nang-ban-len-tieng.pdf",
+  pageCount: 19,
+  fileSizeLabel: "5.57 MB",
+} as const;
+
+export interface HandbookPageItem {
+  page: number;
+  src: string;
+  width: number;
+  height: number;
+  title: string;
+  alt: string;
+}
+
+const HANDBOOK_PAGE_SIZES: readonly [number, number][] = [
+  [1056, 1490],
+  [1178, 1335],
+  [1055, 1491],
+  [1055, 1491],
+  [1086, 1448],
+  [1122, 1402],
+  [1207, 1303],
+  [1254, 1254],
+  [1254, 1254],
+  [1055, 1491],
+  [1055, 1491],
+  [1122, 1402],
+  [1055, 1491],
+  [1055, 1491],
+  [1108, 1420],
+  [1108, 1420],
+  [1024, 1536],
+  [1108, 1420],
+  [1081, 1455],
+];
+
+export const handbookPages: HandbookPageItem[] = HANDBOOK_PAGE_SIZES.map(([width, height], index) => {
+  const page = index + 1;
+  const padded = String(page).padStart(2, "0");
+  return {
+    page,
+    src: `/assets/cam-nang/trang-${padded}.webp`,
+    width,
+    height,
+    title: `Cẩm nang Bạn lên tiếng — Trang ${page}`,
+    alt: `Trang ${page} của Cẩm nang Bạn lên tiếng`,
+  };
+});
 
 export const handbookChapters = [
   {

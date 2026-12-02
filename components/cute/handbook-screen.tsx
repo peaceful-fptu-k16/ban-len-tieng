@@ -1,8 +1,23 @@
 "use client";
 
-import { BookOpen, Check, Clipboard, MessageCircleHeart, ShieldCheck } from "lucide-react";
-import { useState } from "react";
-import { handbookChapters } from "@/lib/content";
+import {
+  BookOpen,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Clipboard,
+  Columns2,
+  Download,
+  ExternalLink,
+  FileText,
+  Maximize2,
+  MessageCircleHeart,
+  ShieldCheck,
+  Square,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import { HANDBOOK_PDF, handbookChapters, handbookPages } from "@/lib/content";
+import { ImageModal } from "./image-modal";
 import { Link, MascotSticker, PageHero, SquadMascot } from "./layout-chrome";
 
 const chapterIcons = {
@@ -14,6 +29,56 @@ const chapterIcons = {
 
 export function HandbookScreen() {
   const [openChapter, setOpenChapter] = useState(0);
+  const [pageIndex, setPageIndex] = useState(0);
+  const [spreadMode, setSpreadMode] = useState(false);
+  const [modalIndex, setModalIndex] = useState<number | null>(null);
+
+  const totalPages = handbookPages.length;
+  const leftIdx = spreadMode && pageIndex === totalPages - 1 && totalPages > 1 ? totalPages - 2 : pageIndex;
+  const visibleIndices = spreadMode && leftIdx + 1 < totalPages ? [leftIdx, leftIdx + 1] : [leftIdx];
+  const lastVisibleIdx = visibleIndices[visibleIndices.length - 1];
+  const canPrev = leftIdx > 0;
+  const canNext = lastVisibleIdx < totalPages - 1;
+
+  const goPrev = () => {
+    setPageIndex(Math.max(0, leftIdx - (spreadMode ? 2 : 1)));
+  };
+
+  const goNext = () => {
+    setPageIndex(Math.min(totalPages - 1, leftIdx + (spreadMode ? 2 : 1)));
+  };
+
+  useEffect(() => {
+    if (modalIndex !== null) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const tag = (event.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (event.key === "ArrowLeft" && canPrev) {
+        event.preventDefault();
+        setPageIndex(Math.max(0, leftIdx - (spreadMode ? 2 : 1)));
+      } else if (event.key === "ArrowRight" && canNext) {
+        event.preventDefault();
+        setPageIndex(Math.min(totalPages - 1, leftIdx + (spreadMode ? 2 : 1)));
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [modalIndex, canPrev, canNext, leftIdx, spreadMode, totalPages]);
+
+  const modalItems = handbookPages.map((item) => ({
+    src: item.src,
+    alt: item.alt,
+    title: item.title,
+    subtitle: `${item.page} / ${totalPages}`,
+    width: item.width,
+    height: item.height,
+  }));
+
+  const pageRangeLabel =
+    visibleIndices.length > 1
+      ? `Trang ${visibleIndices[0] + 1}–${visibleIndices[1] + 1} / ${totalPages}`
+      : `Trang ${leftIdx + 1} / ${totalPages}`;
+  const progressPercent = ((lastVisibleIdx + 1) / totalPages) * 100;
 
   return (
     <>
@@ -24,6 +89,127 @@ export function HandbookScreen() {
         copy="Một bộ ghi nhớ ngắn gọn giúp bạn biết nên làm gì trước, trong và sau khi gặp hành vi bắt nạt."
         tone="lavender"
       />
+
+      <section className="cw-section cw-shell cw-reveal" id="doc-cam-nang" style={{ paddingBottom: 24 }}>
+        <div className="cw-pdf-header">
+          <div>
+            <span className="cw-kicker">
+              <FileText /> Bản đầy đủ · {HANDBOOK_PDF.pageCount} trang
+            </span>
+            <h2>Đọc Cẩm nang Bạn lên tiếng</h2>
+            <p>Lật từng trang ngay tại đây, chạm vào trang để phóng to, hoặc tải bản PDF về máy.</p>
+          </div>
+          <div className="cw-pdf-actions">
+            <a className="cw-button cw-button--primary" href={HANDBOOK_PDF.src} download={HANDBOOK_PDF.downloadName}>
+              <Download /> Tải PDF ({HANDBOOK_PDF.fileSizeLabel})
+            </a>
+            <a className="cw-button cw-button--white" href={HANDBOOK_PDF.src} target="_blank" rel="noreferrer">
+              Mở PDF tab mới <ExternalLink />
+            </a>
+          </div>
+        </div>
+
+        <div className="cw-book-reader" aria-label="Trình đọc Cẩm nang Bạn lên tiếng">
+          <div className="cw-book-reader__bar">
+            <span className="cw-book-reader__status">
+              <BookOpen /> {pageRangeLabel}
+            </span>
+            <div className="cw-book-reader__tools">
+              <button
+                type="button"
+                className={`cw-book-spread-btn ${spreadMode ? "is-active" : ""}`}
+                onClick={() => setSpreadMode((prev) => !prev)}
+                aria-pressed={spreadMode}
+              >
+                {spreadMode ? <Square /> : <Columns2 />}
+                {spreadMode ? "Xem 1 trang" : "Mở 2 trang"}
+              </button>
+              <button
+                type="button"
+                className="cw-book-zoom-btn"
+                onClick={() => setModalIndex(leftIdx)}
+              >
+                <Maximize2 /> Phóng to trang này
+              </button>
+            </div>
+          </div>
+
+          <div className="cw-book-reader__progress" aria-hidden="true">
+            <span style={{ width: `${progressPercent}%` }} />
+          </div>
+
+          <div className={`cw-book-reader__stage ${visibleIndices.length > 1 ? "is-spread" : ""}`}>
+            <button
+              type="button"
+              className="cw-book-reader__arrow cw-book-reader__arrow--prev"
+              onClick={goPrev}
+              disabled={!canPrev}
+              aria-label="Trang trước"
+            >
+              <ChevronLeft />
+            </button>
+
+            <div className="cw-book-reader__pages">
+              {visibleIndices.map((idx) => {
+                const item = handbookPages[idx];
+                return (
+                  <button
+                    type="button"
+                    className="cw-book-page"
+                    onClick={() => setModalIndex(idx)}
+                    aria-label={`Phóng to ${item.title}`}
+                    key={item.page}
+                  >
+                    <img src={item.src} alt={item.alt} width={item.width} height={item.height} />
+                    <span className="cw-zoom-pill">
+                      <Maximize2 /> Trang {item.page} · Phóng to
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              className="cw-book-reader__arrow cw-book-reader__arrow--next"
+              onClick={goNext}
+              disabled={!canNext}
+              aria-label="Trang sau"
+            >
+              <ChevronRight />
+            </button>
+          </div>
+
+          <div className="cw-book-reader__nav">
+            <button type="button" onClick={goPrev} disabled={!canPrev}>
+              <ChevronLeft /> Trang trước
+            </button>
+            <span>{pageRangeLabel}</span>
+            <button type="button" onClick={goNext} disabled={!canNext} className="is-primary">
+              Trang sau <ChevronRight />
+            </button>
+          </div>
+
+          <div className="cw-book-thumbs" role="navigation" aria-label="Chọn nhanh trang cẩm nang">
+            {handbookPages.map((item, idx) => {
+              const active = visibleIndices.includes(idx);
+              return (
+                <button
+                  type="button"
+                  className={active ? "is-active" : ""}
+                  onClick={() => setPageIndex(idx)}
+                  aria-label={`Đến trang ${item.page}`}
+                  aria-current={active ? "page" : undefined}
+                  key={item.page}
+                >
+                  {item.page}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       <section className="cw-section cw-shell cw-reveal">
         <div className="cw-section-title">
           <span>Bốn trang quan trọng</span>
@@ -97,6 +283,13 @@ export function HandbookScreen() {
           </Link>
         </div>
       </section>
+
+      <ImageModal
+        items={modalItems}
+        activeIndex={modalIndex}
+        onClose={() => setModalIndex(null)}
+        onChangeIndex={setModalIndex}
+      />
     </>
   );
 }

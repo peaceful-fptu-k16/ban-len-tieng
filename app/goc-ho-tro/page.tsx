@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { CuteExperience } from "@/components/cute-experience";
 
 export const metadata: Metadata = {
-  title: "Góc hỗ trợ & Tổng đài 111",
-  description: "Các bước hành động ngay, câu mở lời theo đối tượng, vòng tròn an toàn và Tổng đài Quốc gia 111.",
+  title: "Góc hỗ trợ & Hộp thư số",
+  description: "Hộp thư số, mô hình “Bạn lên tiếng”, các bước hành động an toàn và vòng tròn người lớn đáng tin cậy.",
 };
 
 export default function SupportCornerPage() {

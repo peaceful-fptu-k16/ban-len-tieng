@@ -9,7 +9,6 @@ import {
   Mail,
   Maximize2,
   MessageCircleHeart,
-  Phone,
   RotateCcw,
   School,
   ShieldCheck,
@@ -17,6 +16,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import {
+  ASSETS,
   DIGITAL_MAILBOX_URL,
   safetyContacts,
   safetyPosters,
@@ -57,14 +57,24 @@ export function SafetyScreen() {
     }
   };
 
-  const modalItems = safetyPosters.map((poster) => ({
-    src: poster.src,
-    alt: poster.title,
-    title: poster.title,
-    subtitle: poster.badge,
-    width: poster.width,
-    height: poster.height,
-  }));
+  const modalItems = [
+    {
+      src: ASSETS.safetyPosterModel.src,
+      alt: ASSETS.safetyPosterModel.alt,
+      title: "Mô hình “Bạn lên tiếng”",
+      subtitle: "Cùng nhau nói không với bắt nạt!",
+      width: ASSETS.safetyPosterModel.width,
+      height: ASSETS.safetyPosterModel.height,
+    },
+    ...safetyPosters.map((poster) => ({
+      src: poster.src,
+      alt: poster.title,
+      title: poster.title,
+      subtitle: poster.badge,
+      width: poster.width,
+      height: poster.height,
+    })),
+  ];
 
   const allDone = checked.length === steps.length;
 
@@ -72,28 +82,37 @@ export function SafetyScreen() {
     <>
       <section className="cw-safety-hero">
         <div className="cw-shell cw-safety-hero__grid">
-          <div>
+          <div className="cw-safety-hero__copy">
             <span className="cw-kicker">
               <b>05</b> Góc hỗ trợ · Mình ở đây!
             </span>
-            <h1>
-              Em không cần giải quyết
-              <br />
-              <em>chuyện này một mình.</em>
-            </h1>
+            <h1 className="sr-only">Mô hình Bạn lên tiếng — Em không cần giải quyết chuyện này một mình</h1>
+            <button
+              type="button"
+              className="cw-home-banner cw-safety-banner"
+              onClick={() => setActivePoster(0)}
+              aria-label="Phóng to ảnh Mô hình Bạn lên tiếng"
+            >
+              <img
+                src={ASSETS.safetyPosterModel.src}
+                alt={ASSETS.safetyPosterModel.alt}
+                width={ASSETS.safetyPosterModel.width}
+                height={ASSETS.safetyPosterModel.height}
+              />
+              <span className="cw-zoom-pill">
+                <Maximize2 /> Xem lớn
+              </span>
+            </button>
             <p>
-              Nếu bạn đang không an toàn hoặc chưa biết nên tìm ai, hãy bắt đầu từ một bước nhỏ: gửi Hộp thư số, tìm
-              người lớn gần nhất hoặc gọi Tổng đài 111.
+              Nếu bạn đang không an toàn hoặc chưa biết nên tìm ai, hãy bắt đầu từ một bước nhỏ: gửi Hộp thư số hoặc tìm
+              người lớn gần nhất.
             </p>
             <div className="cw-safety-actions">
-              <a className="cw-call" href="tel:111">
-                <Phone /> Gọi 111 <span>Miễn phí · 24/7</span>
-              </a>
               <a className="cw-button cw-button--primary" href={DIGITAL_MAILBOX_URL} target="_blank" rel="noreferrer">
                 <Mail /> Gửi Hộp thư số <ExternalLink />
               </a>
-              <a className="cw-button cw-button--white" href="https://tongdai111.vn/" target="_blank" rel="noreferrer">
-                Xem thông tin Tổng đài 111
+              <a className="cw-button cw-button--white" href="#mo-hinh-ho-tro">
+                Xem quy trình &amp; thành viên
               </a>
             </div>
           </div>
@@ -122,20 +141,20 @@ export function SafetyScreen() {
         </div>
       </section>
 
-      <section className="cw-section cw-shell cw-reveal" style={{ paddingTop: 48, paddingBottom: 30 }}>
+      <section className="cw-section cw-shell cw-reveal" id="mo-hinh-ho-tro" style={{ paddingTop: 48, paddingBottom: 30 }}>
         <div className="cw-section-title cw-section-title--center">
           <span>Mô hình tại trường học</span>
-          <h2>Mô hình “Bạn lên tiếng” &amp; Quy trình hỗ trợ</h2>
+          <h2>Quy trình hoạt động &amp; Danh sách thành viên</h2>
           <p>Chạm vào từng bảng thông tin để phóng to, xem rõ quy trình 3 bước và danh sách thành viên đồng hành.</p>
         </div>
 
-        <div className="cw-help-posters">
+        <div className="cw-help-posters cw-help-posters--two">
           {safetyPosters.map((poster, index) => (
             <article className={`cw-help-poster-card cw-help-poster-card--${poster.tone}`} key={poster.id}>
               <button
                 type="button"
                 className="cw-help-poster-card__media"
-                onClick={() => setActivePoster(index)}
+                onClick={() => setActivePoster(index + 1)}
                 aria-label={`Xem lớn: ${poster.title}`}
               >
                 <img
@@ -153,7 +172,7 @@ export function SafetyScreen() {
                 <span>{poster.badge}</span>
                 <h3>{poster.title}</h3>
                 <p>{poster.copy}</p>
-                <button type="button" className="cw-poster-open" onClick={() => setActivePoster(index)}>
+                <button type="button" className="cw-poster-open" onClick={() => setActivePoster(index + 1)}>
                   Xem ảnh lớn
                 </button>
               </div>
@@ -283,15 +302,6 @@ export function SafetyScreen() {
               </article>
             );
           })}
-        </div>
-
-        <div className="cw-111-note">
-          <Phone />
-          <div>
-            <strong>Tổng đài Quốc gia Bảo vệ Trẻ em 111</strong>
-            <p>Tiếp nhận tư vấn và hỗ trợ bảo vệ trẻ em trên toàn quốc, hoạt động miễn phí 24 giờ mỗi ngày.</p>
-          </div>
-          <a href="tel:111">Gọi ngay 111</a>
         </div>
       </section>
 
