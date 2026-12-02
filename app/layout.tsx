@@ -10,7 +10,10 @@ import "./globals.css";
 import "./cute.css";
 
 export const metadata: Metadata = {
-  title: "Bạn lên tiếng | Cùng xây dựng trường học an toàn",
+  title: {
+    default: "Bạn ơi, lên tiếng! | Cùng xây dựng trường học an toàn",
+    template: "%s | Bạn ơi, lên tiếng!",
+  },
   description:
     "Không gian tương tác giúp học sinh THCS nhận diện bắt nạt, ứng xử an toàn và tìm người lớn đáng tin cậy.",
   icons: {

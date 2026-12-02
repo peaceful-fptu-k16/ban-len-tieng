@@ -1,5 +1,5 @@
-import { CuteExperience } from "@/components/cute-experience";
+import { redirect } from "next/navigation";
 
 export default function VoiceCornerPage() {
-  return <CuteExperience screen="voice" />;
+  redirect("/luyen-tap-tinh-huong");
 }

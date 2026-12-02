@@ -1,5 +1,5 @@
-import { CuteExperience } from "@/components/cute-experience";
+import { redirect } from "next/navigation";
 
 export default function ChallengePage() {
-  return <CuteExperience screen="challenge" />;
+  redirect("/biet-cach-giup-ban");
 }

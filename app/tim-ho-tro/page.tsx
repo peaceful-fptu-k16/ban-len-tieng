@@ -1,5 +1,5 @@
-import { CuteExperience } from "@/components/cute-experience";
+import { redirect } from "next/navigation";
 
 export default function SupportPage() {
-  return <CuteExperience screen="safety" />;
+  redirect("/goc-ho-tro");
 }
