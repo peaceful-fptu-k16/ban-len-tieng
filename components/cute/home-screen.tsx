@@ -8,13 +8,15 @@ import {
   Cloud,
   Heart,
   HeartHandshake,
+  Maximize2,
   School,
   ShieldCheck,
   Sparkles,
   Star,
 } from "lucide-react";
 import { useState } from "react";
-import { homeNeeds, homeStories, journeyStations } from "@/lib/content";
+import { ASSETS, homeNeeds, homeStories, journeyStations } from "@/lib/content";
+import { ImageModal } from "./image-modal";
 import { Link, SquadMascot } from "./layout-chrome";
 
 const needIcons = {
@@ -33,6 +35,7 @@ const stationIcons = {
 
 export function HomeScreen() {
   const [story, setStory] = useState(0);
+  const [bannerZoomOpen, setBannerZoomOpen] = useState(false);
 
   return (
     <>
@@ -46,14 +49,26 @@ export function HomeScreen() {
             <span className="cw-kicker">
               <Sparkles /> Chào mừng đến Biệt đội Lên Tiếng
             </span>
-            <h1>
-              Một tiếng nói nhỏ,
-              <br />
-              <em>một thay đổi lớn!</em>
-            </h1>
+            <h1 className="sr-only">Một tiếng nói nhỏ, một thay đổi lớn — Bạn lên tiếng trước hành vi bắt nạt học đường</h1>
+            <button
+              type="button"
+              className="cw-home-banner"
+              onClick={() => setBannerZoomOpen(true)}
+              aria-label="Phóng to ảnh Bạn lên tiếng trước hành vi bắt nạt học đường"
+            >
+              <img
+                src={ASSETS.homeBanner.src}
+                alt={ASSETS.homeBanner.alt}
+                width={ASSETS.homeBanner.width}
+                height={ASSETS.homeBanner.height}
+              />
+              <span className="cw-zoom-pill">
+                <Maximize2 /> Xem lớn
+              </span>
+            </button>
             <p>
-              “Bạn lên tiếng trước hành vi bắt nạt học đường” — một hành trình dễ thương để chúng mình hiểu, thử và biết
-              tìm ai khi cần giúp đỡ.
+              Một hành trình dễ thương giúp chúng mình nhận diện bắt nạt, biết cách giúp bạn và tìm người lớn đáng tin
+              cậy khi cần.
             </p>
             <div className="cw-home-hero__actions">
               <Link className="cw-button cw-button--primary" href="#hom-nay">
@@ -211,6 +226,21 @@ export function HomeScreen() {
           <SquadMascot compact />
         </div>
       </section>
+
+      <ImageModal
+        items={[
+          {
+            src: ASSETS.homeBanner.src,
+            alt: ASSETS.homeBanner.alt,
+            title: "Bạn lên tiếng trước hành vi bắt nạt học đường",
+            subtitle: "Cùng xây dựng môi trường học đường an toàn, thân thiện!",
+            width: ASSETS.homeBanner.width,
+            height: ASSETS.homeBanner.height,
+          },
+        ]}
+        activeIndex={bannerZoomOpen ? 0 : null}
+        onClose={() => setBannerZoomOpen(false)}
+      />
     </>
   );
 }

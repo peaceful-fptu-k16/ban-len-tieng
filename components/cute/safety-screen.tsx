@@ -3,8 +3,10 @@
 import {
   Check,
   Copy,
+  ExternalLink,
   HeartHandshake,
   Home,
+  Mail,
   Maximize2,
   MessageCircleHeart,
   Phone,
@@ -14,7 +16,14 @@ import {
   Users,
 } from "lucide-react";
 import { useState } from "react";
-import { ASSETS, safetyContacts, safetyStepsFriend, safetyStepsMine, supportScripts } from "@/lib/content";
+import {
+  DIGITAL_MAILBOX_URL,
+  safetyContacts,
+  safetyPosters,
+  safetyStepsFriend,
+  safetyStepsMine,
+  supportScripts,
+} from "@/lib/content";
 import { copyTextToClipboard } from "@/lib/utils";
 import { ImageModal } from "./image-modal";
 import { MascotSticker, SquadMascot } from "./layout-chrome";
@@ -31,7 +40,7 @@ export function SafetyScreen() {
   const [journey, setJourney] = useState<"mine" | "friend">("mine");
   const [supportRole, setSupportRole] = useState<"teacher" | "parent" | "counselor">("teacher");
   const [copiedSupport, setCopiedSupport] = useState(false);
-  const [bannerZoomOpen, setBannerZoomOpen] = useState(false);
+  const [activePoster, setActivePoster] = useState<number | null>(null);
 
   const steps = journey === "mine" ? safetyStepsMine : safetyStepsFriend;
 
@@ -48,36 +57,40 @@ export function SafetyScreen() {
     }
   };
 
+  const modalItems = safetyPosters.map((poster) => ({
+    src: poster.src,
+    alt: poster.title,
+    title: poster.title,
+    subtitle: poster.badge,
+    width: poster.width,
+    height: poster.height,
+  }));
+
   const allDone = checked.length === steps.length;
 
   return (
     <>
       <section className="cw-safety-hero">
         <div className="cw-shell cw-safety-hero__grid">
-          <div className="cw-safety-hero__lead">
+          <div>
             <span className="cw-kicker">
               <b>05</b> Góc hỗ trợ · Mình ở đây!
             </span>
-            <h1 className="sr-only">Em không cần giải quyết chuyện này một mình — Bạn lên tiếng trước hành vi bắt nạt học đường</h1>
-            <button
-              type="button"
-              className="cw-safety-banner"
-              onClick={() => setBannerZoomOpen(true)}
-              aria-label="Phóng to ảnh Bạn lên tiếng trước hành vi bắt nạt học đường"
-            >
-              <img
-                src={ASSETS.safetyBanner.src}
-                alt={ASSETS.safetyBanner.alt}
-                width={ASSETS.safetyBanner.width}
-                height={ASSETS.safetyBanner.height}
-              />
-              <span className="cw-zoom-pill">
-                <Maximize2 /> Xem lớn
-              </span>
-            </button>
+            <h1>
+              Em không cần giải quyết
+              <br />
+              <em>chuyện này một mình.</em>
+            </h1>
+            <p>
+              Nếu bạn đang không an toàn hoặc chưa biết nên tìm ai, hãy bắt đầu từ một bước nhỏ: gửi Hộp thư số, tìm
+              người lớn gần nhất hoặc gọi Tổng đài 111.
+            </p>
             <div className="cw-safety-actions">
               <a className="cw-call" href="tel:111">
                 <Phone /> Gọi 111 <span>Miễn phí · 24/7</span>
+              </a>
+              <a className="cw-button cw-button--primary" href={DIGITAL_MAILBOX_URL} target="_blank" rel="noreferrer">
+                <Mail /> Gửi Hộp thư số <ExternalLink />
               </a>
               <a className="cw-button cw-button--white" href="https://tongdai111.vn/" target="_blank" rel="noreferrer">
                 Xem thông tin Tổng đài 111
@@ -85,6 +98,67 @@ export function SafetyScreen() {
             </div>
           </div>
           <SquadMascot listening priority />
+        </div>
+      </section>
+
+      <section className="cw-section cw-shell cw-reveal" id="hop-thu-so" style={{ paddingBottom: 20 }}>
+        <div className="cw-mailbox-card">
+          <div className="cw-mailbox-card__icon">
+            <Mail />
+          </div>
+          <div>
+            <span className="cw-kicker">
+              <ShieldCheck /> Kênh tiếp nhận 2 · Mình cần giúp
+            </span>
+            <h2>Hộp thư số “Bạn lên tiếng”</h2>
+            <p>
+              Khi gặp bắt nạt trực tuyến hoặc ngại viết giấy trực tiếp, bạn có thể gửi biểu mẫu chia sẻ an toàn tới
+              Nhóm “Bạn Lên Tiếng” và thầy cô hỗ trợ.
+            </p>
+          </div>
+          <a className="cw-button cw-button--primary" href={DIGITAL_MAILBOX_URL} target="_blank" rel="noreferrer">
+            Mở Hộp thư số ngay <ExternalLink />
+          </a>
+        </div>
+      </section>
+
+      <section className="cw-section cw-shell cw-reveal" style={{ paddingTop: 48, paddingBottom: 30 }}>
+        <div className="cw-section-title cw-section-title--center">
+          <span>Mô hình tại trường học</span>
+          <h2>Mô hình “Bạn lên tiếng” &amp; Quy trình hỗ trợ</h2>
+          <p>Chạm vào từng bảng thông tin để phóng to, xem rõ quy trình 3 bước và danh sách thành viên đồng hành.</p>
+        </div>
+
+        <div className="cw-help-posters">
+          {safetyPosters.map((poster, index) => (
+            <article className={`cw-help-poster-card cw-help-poster-card--${poster.tone}`} key={poster.id}>
+              <button
+                type="button"
+                className="cw-help-poster-card__media"
+                onClick={() => setActivePoster(index)}
+                aria-label={`Xem lớn: ${poster.title}`}
+              >
+                <img
+                  src={poster.src}
+                  alt={poster.title}
+                  width={poster.width}
+                  height={poster.height}
+                  loading="lazy"
+                />
+                <span className="cw-zoom-pill">
+                  <Maximize2 /> Xem lớn
+                </span>
+              </button>
+              <div className="cw-help-poster-card__body">
+                <span>{poster.badge}</span>
+                <h3>{poster.title}</h3>
+                <p>{poster.copy}</p>
+                <button type="button" className="cw-poster-open" onClick={() => setActivePoster(index)}>
+                  Xem ảnh lớn
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -222,18 +296,10 @@ export function SafetyScreen() {
       </section>
 
       <ImageModal
-        items={[
-          {
-            src: ASSETS.safetyBanner.src,
-            alt: ASSETS.safetyBanner.alt,
-            title: "Bạn lên tiếng trước hành vi bắt nạt học đường",
-            subtitle: "Góc hỗ trợ · Trường học an toàn",
-            width: ASSETS.safetyBanner.width,
-            height: ASSETS.safetyBanner.height,
-          },
-        ]}
-        activeIndex={bannerZoomOpen ? 0 : null}
-        onClose={() => setBannerZoomOpen(false)}
+        items={modalItems}
+        activeIndex={activePoster}
+        onClose={() => setActivePoster(null)}
+        onChangeIndex={setActivePoster}
       />
     </>
   );

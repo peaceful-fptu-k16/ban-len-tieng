@@ -2,9 +2,10 @@
 
 import { CheckCircle2, Heart, Maximize2, MessageCircleHeart, School, ShieldCheck, Users, Wifi, X } from "lucide-react";
 import { useState } from "react";
-import { helpDirectSteps, helpFriendPosters, helpOnlineSteps } from "@/lib/content";
+import { helpDirectSteps, helpFriendPosters, helpFriendVideos, helpOnlineSteps } from "@/lib/content";
 import { ImageModal } from "./image-modal";
 import { Link, MascotSticker, PageHero } from "./layout-chrome";
+import { VideoPlaylist } from "./video-playlist";
 
 export function HelpFriendScreen() {
   const [path, setPath] = useState<"direct" | "online">("direct");
@@ -70,7 +71,18 @@ export function HelpFriendScreen() {
         </div>
       </section>
 
-      <section className="cw-section cw-shell cw-reveal" style={{ paddingTop: 10 }}>
+      <section className="cw-help-videos-section cw-reveal">
+        <div className="cw-shell">
+          <div className="cw-section-title cw-section-title--center">
+            <span>Video minh họa · 5 tập ngắn</span>
+            <h2>Xem video để biết cách giúp bạn</h2>
+            <p>Bấm vào từng video để xem trực tiếp — tải siêu nhẹ, không tự động phát tiếng.</p>
+          </div>
+          <VideoPlaylist videos={helpFriendVideos} accent="mint" showReflection />
+        </div>
+      </section>
+
+      <section className="cw-section cw-shell cw-reveal">
         <div className="cw-section-title cw-section-title--center">
           <span>Công thức 3B</span>
           <h2>Ba việc nhỏ giúp bạn an toàn hơn</h2>

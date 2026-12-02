@@ -5,8 +5,10 @@ import {
   BookOpen,
   ChevronRight,
   Cloud,
+  ExternalLink,
   HeartHandshake,
   Home,
+  Mail,
   Menu,
   ShieldCheck,
   Sparkles,
@@ -14,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useState, type AnchorHTMLAttributes } from "react";
-import { ASSETS, mascotLines, navigation, type Screen } from "@/lib/content";
+import { ASSETS, DIGITAL_MAILBOX_URL, mascotLines, navigation, type Screen } from "@/lib/content";
 
 type SiteLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 
@@ -141,9 +143,15 @@ export function Header({ screen }: { screen: Screen }) {
               </Link>
             ))}
           </nav>
-          <Link className="cw-help-button" href="/goc-ho-tro">
+          <a
+            className="cw-help-button"
+            href={DIGITAL_MAILBOX_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Mình cần giúp — Mở Hộp thư số"
+          >
             <ShieldCheck /> Mình cần giúp
-          </Link>
+          </a>
           <button
             type="button"
             className="cw-menu-button"
@@ -176,6 +184,19 @@ export function Header({ screen }: { screen: Screen }) {
                 </Link>
               );
             })}
+            <a
+              className="cw-menu__mailbox"
+              href={DIGITAL_MAILBOX_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+            >
+              <span>
+                <Mail />
+              </span>
+              <b>Mình cần giúp · Hộp thư số</b>
+              <ExternalLink />
+            </a>
           </nav>
           <SquadMascot compact />
         </div>
@@ -259,8 +280,8 @@ export function Footer() {
           ))}
         </nav>
         <p className="cw-footer__note">
-          Nội dung giáo dục cần được nhà trường và người có chuyên môn duyệt trước khi sử dụng chính thức. Website không
-          tiếp nhận phản ánh thật.
+          Mô hình giáo dục “Bạn lên tiếng” — Cùng xây dựng trường học an toàn, thân thiện. Khi cần hỗ trợ khẩn cấp, hãy
+          liên hệ người lớn tin cậy hoặc gọi Tổng đài 111.
         </p>
       </div>
     </footer>

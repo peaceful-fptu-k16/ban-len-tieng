@@ -10,11 +10,8 @@ import {
   Gamepad2,
   HelpCircle,
   Layers3,
-  Maximize2,
-  MessageCircleHeart,
-  QrCode,
+  RotateCw,
   RotateCcw,
-  ShieldCheck,
   Sparkles,
   Star,
   Video,
@@ -22,18 +19,17 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
-  extractYouTubeId,
-  flipCardQr,
   flipCards,
   quickQuizScenarios,
   videoScenarios,
   waygroundGames,
 } from "@/lib/content";
 import { copyTextToClipboard } from "@/lib/utils";
-import { ImageModal, type ModalImageItem } from "./image-modal";
 import { MascotSticker, PageHero } from "./layout-chrome";
+import { VideoPlaylist } from "./video-playlist";
 
 type PracticeModule = "games" | "quiz" | "cards" | "video";
+type CardFilter = "all" | "traditional" | "online";
 
 export function PracticeScreen() {
   const [module, setModule] = useState<PracticeModule>("games");
@@ -42,18 +38,23 @@ export function PracticeScreen() {
   const [quizIndex, setQuizIndex] = useState(0);
   const [selectedOptions, setSelectedOptions] = useState<Record<string, number>>({});
 
-  // Thẻ lật (8 thẻ phản xạ)
+  // Bộ 10 thẻ lật tình huống
+  const [cardFilter, setCardFilter] = useState<CardFilter>("all");
   const [cardIndex, setCardIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [seenCards, setSeenCards] = useState<number[]>([]);
+  const [seenIds, setSeenIds] = useState<string[]>([]);
 
-  // Video tình huống
-  const [videoIndex, setVideoIndex] = useState(0);
-  const [showGuidance, setShowGuidance] = useState(false);
-
-  // Sao chép mã trò chơi & phóng to QR
+  // Sao chép mã trò chơi
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
-  const [qrModal, setQrModal] = useState<{ items: ModalImageItem[]; index: number } | null>(null);
+
+  const filteredCards = flipCards.filter((card) => cardFilter === "all" || card.group === cardFilter);
+  const currentCard = filteredCards[cardIndex] ?? filteredCards[0];
+
+  const changeFilter = (nextFilter: CardFilter) => {
+    setCardFilter(nextFilter);
+    setCardIndex(0);
+    setFlipped(false);
+  };
 
   const showCard = (index: number) => {
     setCardIndex(index);
@@ -62,13 +63,16 @@ export function PracticeScreen() {
 
   const flipCard = () => {
     setFlipped((current) => !current);
-    setSeenCards((items) => (items.includes(cardIndex) ? items : [...items, cardIndex]));
+    if (currentCard) {
+      setSeenIds((items) => (items.includes(currentCard.id) ? items : [...items, currentCard.id]));
+    }
   };
 
   const resetCards = () => {
+    setCardFilter("all");
     setCardIndex(0);
     setFlipped(false);
-    setSeenCards([]);
+    setSeenIds([]);
   };
 
   useEffect(() => {
@@ -78,28 +82,22 @@ export function PracticeScreen() {
         event.preventDefault();
         setCardIndex((i) => Math.max(0, i - 1));
         setFlipped(false);
-      } else if (event.key === "ArrowRight" && cardIndex < flipCards.length - 1) {
+      } else if (event.key === "ArrowRight" && cardIndex < filteredCards.length - 1) {
         event.preventDefault();
-        setCardIndex((i) => Math.min(flipCards.length - 1, i + 1));
+        setCardIndex((i) => Math.min(filteredCards.length - 1, i + 1));
+        setFlipped(false);
+      } else if (event.key === "Escape") {
         setFlipped(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [module, cardIndex]);
+  }, [module, cardIndex, filteredCards.length]);
 
   const currentQuiz = quickQuizScenarios[quizIndex];
   const chosenIndex = selectedOptions[currentQuiz.id];
   const chosenOption = chosenIndex !== undefined ? currentQuiz.options[chosenIndex] : undefined;
   const completedQuizCount = Object.keys(selectedOptions).length;
-
-  const currentVideo = videoScenarios[videoIndex];
-  const videoId = extractYouTubeId(currentVideo.youtubeUrl);
-
-  const selectVideo = (index: number) => {
-    setVideoIndex(index);
-    setShowGuidance(false);
-  };
 
   const resetQuiz = () => {
     setQuizIndex(0);
@@ -113,26 +111,6 @@ export function PracticeScreen() {
       window.setTimeout(() => setCopiedCode((curr) => (curr === code ? null : curr)), 1800);
     }
   };
-
-  const gameQrModalItems: ModalImageItem[] = waygroundGames.map((game) => ({
-    src: game.qrSrc,
-    alt: `Mã QR Trò chơi ${game.index}: ${game.title}`,
-    title: `Trò chơi ${game.index}: ${game.title}`,
-    subtitle: `Mã tham gia Wayground: ${game.code}`,
-    width: game.qrWidth,
-    height: game.qrHeight,
-  }));
-
-  const flipCardQrModalItems: ModalImageItem[] = [
-    {
-      src: flipCardQr.src,
-      alt: "Mã QR Thẻ lật",
-      title: flipCardQr.title,
-      subtitle: "Quét mã bằng camera điện thoại để mở thẻ lật",
-      width: flipCardQr.width,
-      height: flipCardQr.height,
-    },
-  ];
 
   return (
     <>
@@ -154,10 +132,10 @@ export function PracticeScreen() {
               <HelpCircle /> Xử lý nhanh
             </span>
             <span>
-              <Layers3 /> Thẻ lật
+              <Layers3 /> {flipCards.length} Thẻ lật
             </span>
             <span>
-              <Video /> Video
+              <Video /> {videoScenarios.length} Video
             </span>
           </div>
           <p>Chọn một hoạt động phù hợp với thời gian và cách học của bạn. Bạn có thể quay lại đổi hoạt động bất cứ lúc nào.</p>
@@ -209,7 +187,7 @@ export function PracticeScreen() {
               <Layers3 />
             </span>
             <strong>Thẻ lật</strong>
-            <small>{flipCards.length} tình huống + QR</small>
+            <small>{flipCards.length} thẻ tình huống</small>
           </button>
           <button
             type="button"
@@ -222,7 +200,7 @@ export function PracticeScreen() {
               <Video />
             </span>
             <strong>Video tình huống</strong>
-            <small>Quan sát và suy nghĩ</small>
+            <small>{videoScenarios.length} video tình huống</small>
           </button>
         </div>
 
@@ -233,50 +211,32 @@ export function PracticeScreen() {
                 <Gamepad2 /> Trò chơi tương tác
               </span>
               <h2>Chọn một thử thách trên Wayground</h2>
-              <p>Bấm mở trò chơi trong tab mới hoặc quét mã QR trực tiếp bằng điện thoại.</p>
+              <p>Bấm mở trò chơi trong tab mới hoặc sao chép nhanh mã tham gia để nhập trên Wayground.</p>
             </div>
             <div className="cw-wayground-grid">
-              {waygroundGames.map((game, index) => (
+              {waygroundGames.map((game) => (
                 <article className="cw-wayground-card" key={game.index}>
-                  <div className="cw-wayground-card__info">
-                    <div className={`cw-game-sticker ${game.tone === "mint" ? "cw-game-sticker--mint" : ""}`}>
-                      {game.tone === "mint" ? <Sparkles /> : <Star />}
-                      <span>{game.index}</span>
-                    </div>
-                    <small>{game.subtitle}</small>
-                    <h3>{game.title}</h3>
-                    <p>{game.copy}</p>
-                    <div className="cw-wayground-card__actions">
-                      <a href={game.href} target="_blank" rel="noreferrer">
-                        {game.cta} <ExternalLink />
-                      </a>
-                      <button
-                        type="button"
-                        className="cw-code-chip"
-                        onClick={() => copyGameCode(game.code)}
-                        aria-label={`Sao chép mã trò chơi ${game.code}`}
-                      >
-                        {copiedCode === game.code ? <Check /> : <Copy />}
-                        <span>{copiedCode === game.code ? "Đã sao chép" : `Mã: ${game.code}`}</span>
-                      </button>
-                    </div>
+                  <div className={`cw-game-sticker ${game.tone === "mint" ? "cw-game-sticker--mint" : ""}`}>
+                    {game.tone === "mint" ? <Sparkles /> : <Star />}
+                    <span>{game.index}</span>
                   </div>
-                  <button
-                    type="button"
-                    className="cw-qr-box"
-                    onClick={() => setQrModal({ items: gameQrModalItems, index })}
-                    aria-label={`Phóng to mã QR Trò chơi ${game.index}`}
-                  >
-                    <img
-                      src={game.qrSrc}
-                      alt={`Mã QR tham gia ${game.title}`}
-                      width={game.qrWidth}
-                      height={game.qrHeight}
-                    />
-                    <span>
-                      <QrCode /> Phóng to QR
-                    </span>
-                  </button>
+                  <small>{game.subtitle}</small>
+                  <h3>{game.title}</h3>
+                  <p>{game.copy}</p>
+                  <div className="cw-wayground-card__actions">
+                    <a href={game.href} target="_blank" rel="noreferrer">
+                      {game.cta} <ExternalLink />
+                    </a>
+                    <button
+                      type="button"
+                      className="cw-code-chip"
+                      onClick={() => copyGameCode(game.code)}
+                      aria-label={`Sao chép mã trò chơi ${game.code}`}
+                    >
+                      {copiedCode === game.code ? <Check /> : <Copy />}
+                      <span>{copiedCode === game.code ? "Đã sao chép" : `Mã: ${game.code}`}</span>
+                    </button>
+                  </div>
                 </article>
               ))}
             </div>
@@ -390,98 +350,160 @@ export function PracticeScreen() {
           </div>
         )}
 
-        {module === "cards" && (
+        {module === "cards" && currentCard && (
           <div className="cw-practice-panel cw-flashcard-panel" role="tabpanel">
             <div className="cw-panel-heading">
               <span className="cw-kicker">
-                <Layers3 /> Bộ thẻ phản xạ an toàn
+                <Layers3 /> Bộ thẻ lật tình huống ({flipCards.length} tình huống)
               </span>
-              <h2>Đoán trước, rồi lật thẻ để kiểm tra</h2>
-              <p>Không có đáp án bị chấm điểm. Hãy tự nghĩ một cách xử lý trước khi xem gợi ý (có thể dùng phím ← / →).</p>
+              <h2>Tự nhận định trước khi lật thẻ đối chiếu</h2>
+              <p>Lọc theo nhóm Bắt nạt truyền thống hoặc Bắt nạt trực tuyến, chạm vào thẻ hoặc dùng phím ← / → để học từng tình huống.</p>
             </div>
-            <div className="cw-flashcard-layout">
-              <div>
+
+            <div className="cw-deck">
+              <div className="cw-deck__filters" role="group" aria-label="Lọc nhóm tình huống">
                 <button
                   type="button"
-                  className={`cw-flashcard ${flipped ? "is-flipped" : ""}`}
-                  onClick={flipCard}
-                  aria-pressed={flipped}
-                  aria-label={flipped ? "Lật về mặt tình huống" : "Lật thẻ để xem gợi ý"}
+                  className={`cw-deck__filter ${cardFilter === "all" ? "is-active" : ""}`}
+                  onClick={() => changeFilter("all")}
                 >
-                  <span className="cw-flashcard__inner">
-                    <span className="cw-flashcard__face cw-flashcard__front">
-                      <small>
-                        {flipCards[cardIndex].tag} · Thẻ {cardIndex + 1}/{flipCards.length}
-                      </small>
-                      <i>
-                        <MessageCircleHeart />
-                      </i>
-                      <strong>{flipCards[cardIndex].front}</strong>
-                      <em>Chạm để xem gợi ý</em>
-                    </span>
-                    <span className="cw-flashcard__face cw-flashcard__back">
-                      <small>Gợi ý an toàn</small>
-                      <i>
-                        <ShieldCheck />
-                      </i>
-                      <strong>{flipCards[cardIndex].back}</strong>
-                      <em>Chạm để xem lại tình huống</em>
-                    </span>
-                  </span>
+                  Tất cả tình huống ({flipCards.length})
                 </button>
-
-                <div className="cw-flashcard-progress" aria-hidden="true">
-                  <span style={{ width: `${(seenCards.length / flipCards.length) * 100}%` }} />
-                </div>
-
-                <div className="cw-flashcard-controls">
-                  <button type="button" onClick={() => showCard(cardIndex - 1)} disabled={cardIndex === 0}>
-                    Thẻ trước
-                  </button>
-                  <span>
-                    {seenCards.length}/{flipCards.length} thẻ đã xem
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => showCard(cardIndex + 1)}
-                    disabled={cardIndex === flipCards.length - 1}
-                  >
-                    Thẻ tiếp theo
-                  </button>
-                </div>
-
-                {seenCards.length > 0 && (
-                  <button type="button" className="cw-flashcard-reset" onClick={resetCards}>
-                    <RotateCcw /> Xem lại từ đầu
-                  </button>
-                )}
+                <button
+                  type="button"
+                  className={`cw-deck__filter cw-deck__filter--blue ${cardFilter === "traditional" ? "is-active" : ""}`}
+                  onClick={() => changeFilter("traditional")}
+                >
+                  Bắt nạt truyền thống · Xanh ({flipCards.filter((c) => c.group === "traditional").length})
+                </button>
+                <button
+                  type="button"
+                  className={`cw-deck__filter cw-deck__filter--pink ${cardFilter === "online" ? "is-active" : ""}`}
+                  onClick={() => changeFilter("online")}
+                >
+                  Bắt nạt trực tuyến · Hồng ({flipCards.filter((c) => c.group === "online").length})
+                </button>
               </div>
 
-              <aside className="cw-flashcard-qr">
+              <div className="cw-deck__meta">
+                <span>
+                  TÌNH HUỐNG {cardIndex + 1} / {filteredCards.length}
+                </span>
+                <em>
+                  <CheckCircle2 /> Đã lật {seenIds.length}/{flipCards.length} thẻ
+                </em>
+              </div>
+
+              <div className="cw-flashcard-progress" aria-hidden="true" style={{ marginTop: 0 }}>
+                <span style={{ width: `${(seenIds.length / flipCards.length) * 100}%` }} />
+              </div>
+
+              <div className="cw-deck__stage">
+                <div
+                  className={`cw-deck-card cw-deck-card--${currentCard.group} ${flipped ? "is-flipped" : ""}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={flipped}
+                  aria-label={
+                    flipped
+                      ? `Đang xem kết quả ${currentCard.name}. Chạm để lật lại tình huống.`
+                      : `Đang xem tình huống ${currentCard.name}. Chạm để lật thẻ xem kết quả.`
+                  }
+                  onClick={flipCard}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      flipCard();
+                    }
+                  }}
+                >
+                  <article className="cw-deck-face cw-deck-face--front">
+                    <div className="cw-deck-face__inner">
+                      <span className="cw-deck-tag">
+                        {currentCard.id} · {currentCard.type}
+                      </span>
+                      <h3>{currentCard.name}</h3>
+                      <div className="cw-deck-section">
+                        <h4>TÌNH HUỐNG</h4>
+                        <p>{currentCard.front}</p>
+                      </div>
+                      <div className="cw-deck-section">
+                        <h4>CÂU HỎI GỢI MỞ</h4>
+                        <ol>
+                          {currentCard.questions.map((question) => (
+                            <li key={question}>{question}</li>
+                          ))}
+                        </ol>
+                      </div>
+                      <div className="cw-deck-hint">Hãy tự nhận định trước khi lật thẻ để đối chiếu kết quả.</div>
+                    </div>
+                  </article>
+
+                  <article className="cw-deck-face cw-deck-face--back">
+                    <div className="cw-deck-face__inner">
+                      <span className="cw-deck-tag">{currentCard.id} · KẾT QUẢ THAM KHẢO</span>
+                      <h3>{currentCard.name}</h3>
+                      <div className="cw-deck-section">
+                        <h4>KẾT LUẬN</h4>
+                        <p>{currentCard.conclusion}</p>
+                      </div>
+                      <div className="cw-deck-section">
+                        <h4>DẤU HIỆU NHẬN DIỆN</h4>
+                        <p>{currentCard.signs}</p>
+                      </div>
+                      <div className="cw-deck-grid">
+                        <div className="cw-deck-section">
+                          <h4>NGƯỜI BỊ ẢNH HƯỞNG</h4>
+                          <p>{currentCard.impact}</p>
+                        </div>
+                        <div className="cw-deck-section">
+                          <h4>VAI TRÒ NGƯỜI CHỨNG KIẾN</h4>
+                          <p>{currentCard.witness}</p>
+                        </div>
+                      </div>
+                      <div className="cw-deck-message">“{currentCard.message}”</div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <p className="cw-deck__instruction">Chạm vào thẻ để lật xem kết luận và gợi ý nhận diện</p>
+
+              <div className="cw-deck__actions">
+                <button type="button" onClick={() => showCard(cardIndex - 1)} disabled={cardIndex === 0}>
+                  <ArrowLeft /> Trước
+                </button>
+                <button type="button" className="is-primary" onClick={flipCard}>
+                  <RotateCw /> Lật thẻ
+                </button>
                 <button
                   type="button"
-                  className="cw-flashcard-qr__frame"
-                  onClick={() => setQrModal({ items: flipCardQrModalItems, index: 0 })}
-                  aria-label="Phóng to Mã QR Thẻ lật"
+                  onClick={() => showCard(cardIndex + 1)}
+                  disabled={cardIndex === filteredCards.length - 1}
                 >
-                  <img
-                    src={flipCardQr.src}
-                    alt={flipCardQr.title}
-                    width={flipCardQr.width}
-                    height={flipCardQr.height}
-                  />
-                  <span className="cw-zoom-pill">
-                    <Maximize2 /> Phóng to QR
-                  </span>
+                  Tiếp <ArrowRight />
                 </button>
-                <div className="cw-flashcard-qr__meta">
-                  <strong>{flipCardQr.title}</strong>
-                  <p>{flipCardQr.copy}</p>
-                  <a href={flipCardQr.href} target="_blank" rel="noreferrer">
-                    Mở bộ thẻ lật <ExternalLink />
-                  </a>
+              </div>
+
+              <div className="cw-deck__dots" role="group" aria-label="Chọn nhanh thẻ tình huống">
+                {filteredCards.map((card, index) => (
+                  <button
+                    type="button"
+                    key={card.id}
+                    className={`${index === cardIndex ? "is-active" : ""} ${seenIds.includes(card.id) ? "is-seen" : ""}`}
+                    onClick={() => showCard(index)}
+                    aria-label={`Đến thẻ ${index + 1}: ${card.name}`}
+                  />
+                ))}
+              </div>
+
+              {seenIds.length > 0 && (
+                <div style={{ display: "flex", justifyContent: "center" }}>
+                  <button type="button" className="cw-flashcard-reset" style={{ marginTop: 0 }} onClick={resetCards}>
+                    <RotateCcw /> Xem lại từ đầu
+                  </button>
                 </div>
-              </aside>
+              )}
             </div>
           </div>
         )}
@@ -490,87 +512,15 @@ export function PracticeScreen() {
           <div className="cw-practice-panel" role="tabpanel">
             <div className="cw-panel-heading">
               <span className="cw-kicker">
-                <Video /> Video tình huống luyện tập
+                <Video /> Video tình huống luyện tập ({videoScenarios.length} tập)
               </span>
               <h2>Quan sát chậm, nghĩ kỹ trước khi chọn</h2>
-              <p>Website không tự động phát âm thanh. Xem tình huống rồi thử trả lời câu hỏi “Em sẽ làm gì?”.</p>
+              <p>Bấm phát từng video để theo dõi tình huống và kiểm tra gợi ý an toàn ngay bên dưới.</p>
             </div>
-
-            <div className="cw-video-picker" role="group" aria-label="Chọn tình huống video">
-              {videoScenarios.map((item, index) => (
-                <button
-                  type="button"
-                  key={item.id}
-                  className={videoIndex === index ? "is-active" : ""}
-                  onClick={() => selectVideo(index)}
-                >
-                  {item.tag}
-                </button>
-              ))}
-            </div>
-
-            <div className="cw-video-layout">
-              <div className="cw-video-frame">
-                {videoId ? (
-                  <iframe
-                    src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
-                    title={currentVideo.title}
-                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                ) : (
-                  <div className="cw-video-coming__art" style={{ height: "100%", borderRadius: 0 }}>
-                    <span>
-                      <Video />
-                    </span>
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                )}
-              </div>
-
-              <div className="cw-video-reflect">
-                <span>{currentVideo.tag}</span>
-                <h3>{currentVideo.title}</h3>
-                <p>{currentVideo.summary}</p>
-                {!videoId && (
-                  <div className="cw-coming-pill" style={{ marginTop: 0, marginBottom: 16 }}>
-                    <Sparkles /> Sẵn sàng gắn link YouTube trong lib/content.ts
-                  </div>
-                )}
-
-                <div className="cw-video-question">
-                  <strong>Em sẽ làm gì?</strong>
-                  <p>{currentVideo.question}</p>
-                  <button
-                    type="button"
-                    className="cw-video-toggle"
-                    onClick={() => setShowGuidance((current) => !current)}
-                    aria-expanded={showGuidance}
-                  >
-                    <Check /> {showGuidance ? "Ẩn gợi ý an toàn" : "Xem gợi ý an toàn"}
-                  </button>
-                  {showGuidance && (
-                    <ul className="cw-video-guidance">
-                      {currentVideo.guidance.map((tip) => (
-                        <li key={tip}>{tip}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
-            </div>
+            <VideoPlaylist videos={videoScenarios} accent="pink" showReflection />
           </div>
         )}
       </section>
-
-      <ImageModal
-        items={qrModal?.items ?? []}
-        activeIndex={qrModal ? qrModal.index : null}
-        onClose={() => setQrModal(null)}
-        onChangeIndex={(nextIndex) => setQrModal((prev) => (prev ? { ...prev, index: nextIndex } : null))}
-      />
     </>
   );
 }

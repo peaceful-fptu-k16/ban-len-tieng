@@ -17,8 +17,8 @@ export const ASSETS = {
     width: 1055,
     height: 1491,
   },
-  safetyBanner: {
-    src: "/assets/goc-ho-tro-banner.webp",
+  homeBanner: {
+    src: "/assets/home-banner.webp",
     width: 1024,
     height: 587,
     alt: "Bạn lên tiếng trước hành vi bắt nạt học đường — Cùng xây dựng môi trường học đường an toàn, thân thiện!",
@@ -38,22 +38,24 @@ export const ASSETS = {
     width: 720,
     height: 1024,
   },
-  qrGame1: {
-    src: "/assets/qr-tro-choi-1.webp",
-    width: 512,
-    height: 512,
+  safetyPosterModel: {
+    src: "/assets/ho-tro-mo-hinh-ban-len-tieng.webp",
+    width: 1024,
+    height: 951,
   },
-  qrGame2: {
-    src: "/assets/qr-tro-choi-2.webp",
-    width: 512,
-    height: 512,
-  },
-  qrFlipCard: {
-    src: "/assets/qr-the-lat.webp",
-    width: 863,
+  safetyPosterProcess: {
+    src: "/assets/ho-tro-quy-trinh-hoat-dong.webp",
+    width: 767,
     height: 1024,
   },
+  safetyPosterMembers: {
+    src: "/assets/ho-tro-danh-sach-thanh-vien.webp",
+    width: 1024,
+    height: 1001,
+  },
 } as const;
+
+export const DIGITAL_MAILBOX_URL = "https://forms.gle/NVoAvuCz9NSVq6X59";
 
 export const navigation: { href: string; label: string; short: string; screen: Screen }[] = [
   { href: "/", label: "Trang chủ", short: "Nhà", screen: "home" },
@@ -202,9 +204,6 @@ export const waygroundGames = [
     href: "https://wayground.com/join?gc=36165515&source=liveDashboard",
     cta: "Mở trò chơi 1",
     tone: "yellow" as const,
-    qrSrc: ASSETS.qrGame1.src,
-    qrWidth: ASSETS.qrGame1.width,
-    qrHeight: ASSETS.qrGame1.height,
   },
   {
     index: "02",
@@ -215,20 +214,41 @@ export const waygroundGames = [
     href: "https://wayground.com/join?gc=55654283&source=liveDashboard",
     cta: "Mở trò chơi 2",
     tone: "mint" as const,
-    qrSrc: ASSETS.qrGame2.src,
-    qrWidth: ASSETS.qrGame2.width,
-    qrHeight: ASSETS.qrGame2.height,
   },
 ];
 
-export const flipCardQr = {
-  title: "Mã QR Thẻ lật",
-  copy: "Quét mã bằng điện thoại hoặc mở trực tiếp bộ thẻ lật tương tác.",
-  href: "https://sites.google.com/view/huonglien12345566/trang-ch%E1%BB%A7",
-  src: ASSETS.qrFlipCard.src,
-  width: ASSETS.qrFlipCard.width,
-  height: ASSETS.qrFlipCard.height,
-} as const;
+export const safetyPosters = [
+  {
+    id: "model" as const,
+    badge: "Giới thiệu mô hình",
+    tone: "lavender" as const,
+    title: "Mô hình “Bạn lên tiếng”",
+    copy: "Mục đích, đối tượng và 3 nhiệm vụ cốt lõi: Đồng hành – Kết nối – Tôn trọng.",
+    src: ASSETS.safetyPosterModel.src,
+    width: ASSETS.safetyPosterModel.width,
+    height: ASSETS.safetyPosterModel.height,
+  },
+  {
+    id: "process" as const,
+    badge: "Quy trình 3 bước",
+    tone: "pink" as const,
+    title: "Quy trình hoạt động & Hộp thư số",
+    copy: "Hai kênh tiếp nhận (Hộp thư giấy & Hộp thư số) cùng quy trình xử lý an toàn 3 bước.",
+    src: ASSETS.safetyPosterProcess.src,
+    width: ASSETS.safetyPosterProcess.width,
+    height: ASSETS.safetyPosterProcess.height,
+  },
+  {
+    id: "members" as const,
+    badge: "Đội ngũ đồng hành",
+    tone: "mint" as const,
+    title: "Danh sách thành viên Nhóm “Bạn Lên Tiếng”",
+    copy: "17 thành viên chia theo 4 nhóm: Điều phối, Lắng nghe, Đồng hành và Kết nối.",
+    src: ASSETS.safetyPosterMembers.src,
+    width: ASSETS.safetyPosterMembers.width,
+    height: ASSETS.safetyPosterMembers.height,
+  },
+];
 
 export interface QuickQuizScenario {
   id: string;
@@ -371,46 +391,201 @@ export const quickQuizScenarios: QuickQuizScenario[] = [
   },
 ];
 
-export const flipCards = [
+export interface FlipCardItem {
+  id: string;
+  group: "traditional" | "online";
+  type: string;
+  name: string;
+  front: string;
+  questions: string[];
+  conclusion: string;
+  signs: string;
+  impact: string;
+  witness: string;
+  message: string;
+}
+
+export const flipCards: FlipCardItem[] = [
   {
-    tag: "Trong lớp",
-    front: "Một bạn thường xuyên bị chê ngoại hình trước lớp. Mình có thể giúp thế nào?",
-    back: "Không cười theo. Hãy hỏi thăm bạn ở nơi riêng tư và cùng bạn tìm giáo viên đáng tin cậy.",
+    id: "TT01",
+    group: "traditional",
+    type: "BẮT NẠT TRUYỀN THỐNG",
+    name: "TRÒ ĐÙA KHÔNG CÒN VUI",
+    front:
+      "Trong nhiều tuần, một nhóm bạn gọi Minh bằng biệt danh liên quan đến ngoại hình. Minh đã nói rõ mình không thích, nhưng cả nhóm vẫn tiếp tục. Minh bắt đầu tránh giờ ra chơi.",
+    questions: [
+      "Đây chỉ là trò đùa hay có dấu hiệu bắt nạt?",
+      "Chi tiết nào giúp bạn nhận diện?",
+      "Ai đang bị ảnh hưởng, và người đứng xem có vai trò gì?",
+    ],
+    conclusion: "Có dấu hiệu bắt nạt bằng lời nói.",
+    signs: "Lặp lại trong nhiều tuần; tiếp tục xúc phạm sau khi Minh yêu cầu dừng; áp lực từ một nhóm đối với một bạn.",
+    impact: "Minh bị tổn thương, có thể tự ti và xa lánh tập thể.",
+    witness: "Người chứng kiến không nên cười theo hoặc xem đây là chuyện vô hại.",
+    message: "Một câu nói lặp lại có thể để lại tổn thương lâu dài.",
   },
   {
-    tag: "Nhóm chat",
-    front: "Có người gửi ảnh chế giễu một bạn trong nhóm lớp. Việc đầu tiên nên làm là gì?",
-    back: "Dừng chia sẻ, không bình luận hùa theo. Lưu bằng chứng nếu an toàn và báo cáo nội dung.",
+    id: "TT02",
+    group: "traditional",
+    type: "BẮT NẠT TRUYỀN THỐNG",
+    name: "CẶP SÁCH BỊ GIỮ LẠI",
+    front:
+      "Ba học sinh thường chặn Khôi ở hành lang, giật cặp và buộc Khôi mua đồ ăn mới trả. Khôi thấp bé hơn, sợ bị trả đũa nên không dám phản đối.",
+    questions: [
+      "Có những hành vi đáng lo ngại nào?",
+      "Nhóm bạn đang dựa vào ưu thế gì?",
+      "Điểm nào cho thấy đây không phải trò đùa bình thường?",
+    ],
+    conclusion: "Dấu hiệu rõ của bắt nạt trực tiếp và cưỡng ép.",
+    signs: "Nhiều lần chặn đường, giữ tài sản, ép buộc; chênh lệch số lượng và sức mạnh; Khôi lo sợ.",
+    impact: "Khôi bị xâm phạm tài sản và cảm giác an toàn.",
+    witness: "Không tiếp tay, không coi hành vi chiếm giữ đồ đạc là trò chơi.",
+    message: "Ép buộc người khác không phải cách thể hiện sức mạnh.",
   },
   {
-    tag: "Sân trường",
-    front: "Một bạn bị chặn đường và giật cặp. Mình có nên lao vào một mình không?",
-    back: "Không. Hãy giữ khoảng cách an toàn, gọi thầy cô hoặc người lớn gần nhất đến can thiệp.",
+    id: "TT03",
+    group: "traditional",
+    type: "BẮT NẠT TRUYỀN THỐNG",
+    name: "KHÔNG AI MUỐN CÙNG NHÓM",
+    front:
+      "Sau một bất đồng nhỏ, một bạn có ảnh hưởng trong lớp yêu cầu mọi người không cho Hạ tham gia hoạt động. Việc tẩy chay diễn ra nhiều ngày, kể cả khi Hạ muốn hòa giải.",
+    questions: [
+      "Bất đồng ban đầu có đồng nghĩa với bắt nạt không?",
+      "Đâu là dấu hiệu khiến việc cô lập trở nên đáng lo?",
+      "Có thể có những người bị ảnh hưởng nào?",
+    ],
+    conclusion: "Có dấu hiệu bắt nạt quan hệ (cô lập, tẩy chay).",
+    signs: "Lôi kéo tập thể loại trừ một người; duy trì nhiều ngày; dùng ảnh hưởng của nhóm gây áp lực.",
+    impact: "Hạ có thể cô đơn, mất cơ hội tham gia và giảm cảm giác thuộc về lớp.",
+    witness: "Người chứng kiến có thể vô tình tiếp tay nếu làm theo yêu cầu tẩy chay.",
+    message: "Loại trừ một người khỏi tập thể cũng có thể là bắt nạt.",
   },
   {
-    tag: "Lắng nghe",
-    front: "Bạn nói: “Đừng kể với ai nhé”. Mình nên trả lời thế nào?",
-    back: "Hãy nói rằng bạn tôn trọng bạn ấy, nhưng nếu có nguy hiểm thì cần cùng tìm một người lớn để được bảo vệ.",
+    id: "TT04",
+    group: "traditional",
+    type: "BẮT NẠT TRUYỀN THỐNG",
+    name: "ĐƯỜNG RA CỔNG TRƯỜNG",
+    front:
+      "Một học sinh lớn tuổi hơn thường đón chặn Tuấn sau giờ học, xô đẩy và nói: “Nếu kể với thầy cô thì biết tay”. Hai bạn khác chứng kiến nhưng cho rằng đây là chuyện riêng.",
+    questions: [
+      "Những hành vi nào xuất hiện?",
+      "Chi tiết nào cho thấy sự chênh lệch quyền lực?",
+      "Người chứng kiến có thật sự không liên quan?",
+    ],
+    conclusion: "Có dấu hiệu bắt nạt thể chất kèm đe dọa.",
+    signs: "Xô đẩy lặp lại; lời đe dọa bịt miệng; chênh lệch tuổi, sức mạnh hoặc vị thế.",
+    impact: "Tuấn có nguy cơ bị thương và lo sợ khi tan học.",
+    witness: "Sự im lặng của người chứng kiến có thể khiến hành vi khó được phát hiện.",
+    message: "Bạo lực và đe dọa không phải “chuyện riêng” để bỏ qua.",
   },
   {
-    tag: "Trực tuyến",
-    front: "Một tài khoản lạ liên tục gửi lời đe dọa. Có nên nhắn lại để tranh cãi không?",
-    back: "Không trả đũa. Chặn tài khoản, lưu tin nhắn, dùng công cụ báo cáo và tìm người lớn hỗ trợ.",
+    id: "TT05",
+    group: "traditional",
+    type: "BẮT NẠT TRUYỀN THỐNG",
+    name: "MỘT LẦN CÃI NHAU",
+    front:
+      "Trong buổi thảo luận, Linh và Phúc bất đồng ý kiến rồi tranh cãi lớn tiếng. Cả hai đều nói những câu thiếu lịch sự. Sau đó, hai bạn xin lỗi nhau và không tái diễn.",
+    questions: [
+      "Đã đủ căn cứ kết luận đây là bắt nạt chưa?",
+      "Thiếu hoặc có những thông tin nào quan trọng?",
+      "Dù không phải bắt nạt, hành vi nào vẫn cần điều chỉnh?",
+    ],
+    conclusion: "Chưa đủ căn cứ kết luận là bắt nạt; phù hợp hơn với một vụ mâu thuẫn.",
+    signs:
+      "Hai bên tranh cãi tương đối ngang nhau; xảy ra một lần; chủ động xin lỗi, không tái diễn. Chưa thấy dấu hiệu rõ về mất cân bằng quyền lực hoặc lặp lại.",
+    impact: "Cả Linh và Phúc đều có thể khó chịu, tổn thương vì lời nói.",
+    witness: "Không quy chụp một bên là “kẻ bắt nạt” khi chưa hiểu sự việc.",
+    message: "Nhận diện đúng cũng là không gán nhãn sai cho người khác.",
   },
   {
-    tag: "Lên tiếng",
-    front: "Nếu người lớn đầu tiên chưa lắng nghe, mình nên làm gì?",
-    back: "Tiếp tục tìm một người lớn khác mà mình tin cậy. Bạn xứng đáng được lắng nghe và bảo vệ.",
+    id: "TM01",
+    group: "online",
+    type: "BẮT NẠT TRỰC TUYẾN",
+    name: "BỨC ẢNH TRONG NHÓM LỚP",
+    front:
+      "Một bạn chụp ảnh An ngủ gật rồi đăng lên nhóm lớp với lời chế giễu. An yêu cầu xóa, nhưng ảnh tiếp tục bị chia sẻ và chế thành ảnh hài.",
+    questions: [
+      "Có những hành vi gây hại nào trên mạng?",
+      "Việc người khác chia sẻ tiếp làm sự việc thay đổi thế nào?",
+      "Ai đang bị ảnh hưởng trực tiếp và gián tiếp?",
+    ],
+    conclusion: "Có dấu hiệu bắt nạt trực tuyến.",
+    signs: "Đăng ảnh để làm nhục; tiếp tục lan truyền dù An phản đối; nhiều tài khoản cùng tham gia khiến ảnh hưởng gia tăng.",
+    impact: "An bị xâm phạm quyền riêng tư, danh dự và có thể lo lắng khi đến lớp.",
+    witness: "Người bình luận hoặc chia sẻ tiếp có thể trở thành người tiếp tay.",
+    message: "Một lượt chia sẻ có thể khiến tổn thương lan xa.",
   },
   {
-    tag: "Nhóm học tập",
-    front: "Một bạn bị nhóm cố tình từ chối không cho vào nhóm thực hành. Mình có thể làm gì?",
-    back: "Mời bạn vào nhóm mình hoặc báo khéo với giáo viên để thầy cô điều phối công bằng.",
+    id: "TM02",
+    group: "online",
+    type: "BẮT NẠT TRỰC TUYẾN",
+    name: "TÀI KHOẢN MANG TÊN TÔI",
+    front:
+      "Mai phát hiện một tài khoản dùng ảnh và tên mình để đăng lời xúc phạm các bạn cùng lớp. Người lập tài khoản còn nhắn rằng sẽ tiếp tục nếu Mai lên tiếng.",
+    questions: [
+      "Đây là những hành vi trực tuyến nào?",
+      "Tại sao người đọc dễ hiểu nhầm về Mai?",
+      "Dấu hiệu đe dọa thể hiện ở đâu?",
+    ],
+    conclusion: "Có dấu hiệu mạo danh, bôi nhọ và quấy rối trực tuyến.",
+    signs: "Dùng danh tính người khác trái phép; tạo nội dung khiến người khác hiểu lầm; đe dọa tiếp tục hành vi.",
+    impact: "Mai bị ảnh hưởng uy tín; các bạn nhận nội dung giả mạo cũng bị đánh lừa.",
+    witness: "Cẩn thận trọng với thông tin chưa được xác minh, không vội quy kết Mai.",
+    message: "Tài khoản mang tên ai đó chưa chắc do chính người ấy tạo.",
   },
   {
-    tag: "Quay lén",
-    front: "Có bạn quay video lúc một bạn khác ngã hoặc lúng túng rồi dọa đăng lên mạng.",
-    back: "Đề nghị dừng quay nếu an toàn, không xem hay chia sẻ video và báo ngay cho giáo viên.",
+    id: "TM03",
+    group: "online",
+    type: "BẮT NẠT TRỰC TUYẾN",
+    name: "TIN NHẮN LÚC NỬA ĐÊM",
+    front:
+      "Suốt một tuần, Bình nhận hàng chục tin nhắn mang nội dung xúc phạm từ nhiều tài khoản. Khi Bình chặn một tài khoản, tài khoản khác lại tiếp tục nhắn.",
+    questions: [
+      "Đâu là dấu hiệu của quấy rối lặp lại?",
+      "Việc dùng nhiều tài khoản có ý nghĩa gì?",
+      "Những ảnh hưởng nào có thể không nhìn thấy từ bên ngoài?",
+    ],
+    conclusion: "Có dấu hiệu bắt nạt trực tuyến bằng tin nhắn quấy rối.",
+    signs: "Tần suất liên tục, nhiều tài khoản theo đuổi cùng mục tiêu; có tính vượt qua việc chặn liên lạc.",
+    impact: "Bình có thể căng thẳng, mất ngủ, lo sợ và khó tập trung.",
+    witness: "Không góp thêm tin nhắn xúc phạm hoặc chuyển tiếp thông tin riêng tư.",
+    message: "Bạo lực bằng lời nói trên mạng vẫn có tác động ngoài đời.",
+  },
+  {
+    id: "TM04",
+    group: "online",
+    type: "BẮT NẠT TRỰC TUYẾN",
+    name: "TIN ĐỒN CHƯA KIỂM CHỨNG",
+    front:
+      "Một bài đăng ẩn danh khẳng định Phương gian lận thi cử nhưng không có bằng chứng. Nhiều người bình luận chỉ trích, đăng lại và kêu gọi tẩy chay Phương. Một số bạn nói: “Ai cũng bảo thế”.",
+    questions: [
+      "Thông tin nào đã được kiểm chứng?",
+      "Các hành vi nào có thể dẫn tới bắt nạt trực tuyến?",
+      "Vì sao nhiều lượt đăng lại không chứng minh tin đồn là đúng?",
+    ],
+    conclusion: "Có dấu hiệu bôi nhọ, kích động tẩy chay trên mạng; nội dung tố cáo chưa được xác minh.",
+    signs: "Phát tán cáo buộc thiếu bằng chứng, nhiều người cùng công kích và kêu gọi cô lập.",
+    impact: "Phương có nguy cơ bị tổn hại danh dự, quan hệ bạn bè và tâm lý.",
+    witness: "Không biến tin đồn thành “sự thật” chỉ vì có nhiều người nhắc lại.",
+    message: "Đông người tin không có nghĩa là thông tin đúng.",
+  },
+  {
+    id: "TM05",
+    group: "online",
+    type: "BẮT NẠT TRỰC TUYẾN",
+    name: "BỊ RỜI KHỎI NHÓM CHAT",
+    front:
+      "Sau khi kết thúc dự án nhóm, lớp trưởng xóa nhóm chat tạm thời và lập nhóm mới cho đội tham gia vòng tiếp theo. Ngọc không được thêm vào nên nghi mình bị tẩy chay. Chưa có lời xúc phạm hoặc bằng chứng cố tình loại Ngọc khỏi hoạt động chung.",
+    questions: [
+      "Đã đủ căn cứ kết luận Ngọc bị bắt nạt chưa?",
+      "Những thông tin nào cần làm rõ trước khi kết luận?",
+      "Khi nào việc loại khỏi nhóm có thể trở thành bắt nạt?",
+    ],
+    conclusion: "Chưa đủ căn cứ kết luận là bắt nạt trực tuyến.",
+    signs: "Cần biết mục đích nhóm mới, tiêu chí tham gia và liệu có hành vi cố ý cô lập, lặp lại hoặc dùng quyền lực hay không.",
+    impact: "Ngọc có thể buồn hoặc thấy bị loại trừ, dù chưa đủ dấu hiệu bắt nạt.",
+    witness: "Không vội lan truyền cáo buộc; xem xét thông tin từ nhiều phía.",
+    message: "Hiểu đúng bối cảnh trước khi đưa ra kết luận.",
   },
 ];
 
@@ -425,34 +600,130 @@ export interface VideoScenario {
 }
 
 /**
- * Chèn đường dẫn YouTube vào trường `youtubeUrl` (hỗ trợ watch?v=, youtu.be/, shorts/, embed/).
- * Khi để trống, giao diện vẫn hiển thị câu hỏi suy ngẫm và gợi ý xử lý an toàn.
+ * 5 video minh họa cho mục "Biết cách giúp bạn".
  */
-export const videoScenarios: VideoScenario[] = [
+export const helpFriendVideos: VideoScenario[] = [
   {
-    id: "video-1",
-    tag: "Tình huống 01 · Trong lớp học",
-    title: "Khi lời trêu chọc đi quá giới hạn",
-    summary: "Quan sát phản ứng của người trong cuộc và những bạn xung quanh để nhận ra ranh giới giữa đùa vui và bắt nạt.",
-    youtubeUrl: "",
-    question: "Nếu bạn ngồi ở bàn bên cạnh trong cảnh này, câu nói hoặc hành động đầu tiên bạn chọn là gì?",
+    id: "help-video-1",
+    tag: "Video 01",
+    title: "Video 1 · Biết cách giúp bạn",
+    summary: "Quan sát cách nhận ra dấu hiệu bạn đang cần giúp đỡ và mở lời bình tĩnh, tử tế.",
+    youtubeUrl: "https://youtu.be/-aE7BVj_ZrQ",
+    question: "Theo bạn, hành động nhỏ nào trong video giúp người bị bắt nạt cảm thấy bớt đơn độc nhất?",
     guidance: [
-      "Không cười hùa theo để tránh tiếp thêm động lực cho hành vi trêu chọc.",
-      "Sau tiết học, chủ động hỏi thăm bạn bằng giọng bình tĩnh, tôn trọng.",
-      "Nếu sự việc lặp lại nhiều ngày, cùng bạn trao đổi với giáo viên chủ nhiệm.",
+      "Không cười hùa theo hoặc đứng quay clip cổ vũ.",
+      "Chủ động lại gần hỏi thăm nhẹ nhàng ở nơi an toàn.",
+      "Cùng bạn trao đổi với thầy cô hoặc người lớn đáng tin cậy.",
     ],
   },
   {
-    id: "video-2",
-    tag: "Tình huống 02 · Môi trường số",
-    title: "Một tin nhắn trong nhóm chat lớp",
-    summary: "Nhận biết tác động dây chuyền khi một bức ảnh hoặc tin đồn bị chuyển tiếp chỉ trong vài giây.",
-    youtubeUrl: "",
-    question: "Làm thế nào để giữ an toàn cho bản thân và giúp bạn khi thấy bình luận công kích trên mạng?",
+    id: "help-video-2",
+    tag: "Video 02",
+    title: "Video 2 · Biết cách giúp bạn",
+    summary: "Tìm hiểu cách đứng về phía bạn đúng lúc mà vẫn giữ an toàn cho chính mình.",
+    youtubeUrl: "https://youtu.be/sf_mAkEfFmI",
+    question: "Khi tình huống bắt đầu căng thẳng, bạn nên ưu tiên điều gì trước tiên?",
     guidance: [
-      "Dừng bấm thích, dừng bình luận và không chuyển tiếp sang nhóm khác.",
-      "Chụp lại màn hình phần tin nhắn/tài khoản làm bằng chứng nếu việc đó an toàn.",
-      "Nhắn riêng cho bạn để bạn biết mình không cô độc và nhờ cha mẹ, thầy cô can thiệp.",
+      "Ưu tiên sự an toàn của cả bạn và người đang bị tổn thương.",
+      "Không dùng lời lẽ kích động hay lao vào xô xát một mình.",
+      "Rời khỏi khu vực nguy hiểm và gọi người lớn gần nhất hỗ trợ.",
+    ],
+  },
+  {
+    id: "help-video-3",
+    tag: "Video 03",
+    title: "Video 3 · Biết cách giúp bạn",
+    summary: "Thực hành lắng nghe, tôn trọng cảm xúc của bạn và không ép buộc bạn kể khi chưa sẵn sàng.",
+    youtubeUrl: "https://youtu.be/MvMt8uueYEg",
+    question: "Nếu bạn ấy ngại kể với thầy cô, bạn có thể đồng hành cùng bạn bằng cách nào?",
+    guidance: [
+      "Lắng nghe kiên nhẫn, không trách móc hay đổ lỗi.",
+      "Gợi ý đi cùng bạn gặp giáo viên chủ nhiệm hoặc tư vấn học đường.",
+      "Giữ kín câu chuyện với bạn bè khác, chỉ chia sẻ với người lớn có trách nhiệm.",
+    ],
+  },
+  {
+    id: "help-video-4",
+    tag: "Video 04",
+    title: "Video 4 · Biết cách giúp bạn",
+    summary: "Cách hỗ trợ bạn an toàn trước những lời công kích, chế giễu trên không gian mạng.",
+    youtubeUrl: "https://youtu.be/IkoZL7pQihc",
+    question: "Khi thấy bạn bị chế giễu trong nhóm chat, việc cần dừng lại ngay lập tức là gì?",
+    guidance: [
+      "Không thả cảm xúc, không bình luận và không chuyển tiếp nội dung.",
+      "Lưu lại ảnh chụp màn hình làm bằng chứng nếu an toàn.",
+      "Nhắn riêng động viên bạn và báo cáo tài khoản/nội dung vi phạm.",
+    ],
+  },
+  {
+    id: "help-video-5",
+    tag: "Video 05",
+    title: "Video 5 · Biết cách giúp bạn",
+    summary: "Lan tỏa tinh thần đoàn kết và cùng nhau xây dựng lớp học an toàn, thân thiện mỗi ngày.",
+    youtubeUrl: "https://youtu.be/3Wi8FWxRKOQ",
+    question: "Một thói quen tử tế nào cả lớp có thể cùng làm để không ai bị bỏ lại phía sau?",
+    guidance: [
+      "Chủ động mời những bạn còn lẻ loi vào nhóm học tập hoặc trò chơi.",
+      "Lên tiếng nhắc nhở nhẹ nhàng khi thấy lời trêu đùa đi quá giới hạn.",
+      "Duy trì thói quen hỏi thăm và kết nối với thầy cô khi có dấu hiệu bất thường.",
+    ],
+  },
+];
+
+/**
+ * 4 video tình huống cho mục "Luyện tập tình huống".
+ */
+export const videoScenarios: VideoScenario[] = [
+  {
+    id: "practice-video-1",
+    tag: "Tình huống 01",
+    title: "Video 1 · Luyện tập tình huống",
+    summary: "Xem kỹ diễn biến tình huống và tự đặt mình vào vị trí người chứng kiến trước khi xem gợi ý.",
+    youtubeUrl: "https://youtu.be/1FD_MooKEtA",
+    question: "Nếu là bạn trong tình huống này, bước đầu tiên an toàn nhất bạn sẽ chọn là gì?",
+    guidance: [
+      "Giữ bình tĩnh, không hùa theo hành vi gây tổn thương.",
+      "Quan sát mức độ an toàn của không gian xung quanh trước khi hành động.",
+      "Ở bên bạn bị ảnh hưởng và báo ngay cho giáo viên hoặc người lớn tin cậy.",
+    ],
+  },
+  {
+    id: "practice-video-2",
+    tag: "Tình huống 02",
+    title: "Video 2 · Luyện tập tình huống",
+    summary: "Phân tích ranh giới giữa đùa vui và bắt nạt, chọn cách phản hồi khéo léo và an toàn.",
+    youtubeUrl: "https://youtu.be/6uMFf7XLO_0",
+    question: "Bạn sẽ nói câu gì để giúp bạn mình thoát khỏi tình huống khó xử này?",
+    guidance: [
+      "Gọi tên sự việc rõ ràng, không dùng lời lẽ công kích ngược lại.",
+      "Kéo bạn sang một hoạt động khác hoặc rời khỏi khu vực gây áp lực.",
+      "Chia sẻ lại sự việc trung thực với giáo viên chủ nhiệm nếu hành vi lặp lại.",
+    ],
+  },
+  {
+    id: "practice-video-3",
+    tag: "Tình huống 03",
+    title: "Video 3 · Luyện tập tình huống",
+    summary: "Luyện phản xạ xử lý khi bắt nạt xảy ra qua tin nhắn, nhóm lớp hoặc mạng xã hội.",
+    youtubeUrl: "https://youtu.be/XsvoZdDf5pA",
+    question: "Khi gặp tình huống trên mạng như trong video, 3 việc nên làm ngay là gì?",
+    guidance: [
+      "Không trả đũa và không chia sẻ tiếp hình ảnh/tin nhắn gây tổn thương.",
+      "Chụp màn hình lưu bằng chứng, chặn và báo cáo tài khoản vi phạm.",
+      "Nhắn riêng hỏi thăm bạn và nhờ cha mẹ, thầy cô hỗ trợ kịp thời.",
+    ],
+  },
+  {
+    id: "practice-video-4",
+    tag: "Tình huống 04",
+    title: "Video 4 · Luyện tập tình huống",
+    summary: "Rèn sự tự tin khi lên tiếng và tìm đúng người hỗ trợ trong Vòng tròn an toàn.",
+    youtubeUrl: "https://youtu.be/Hq-VhbQSBqM",
+    question: "Nếu người đầu tiên bạn kể chưa kịp lắng nghe, bước tiếp theo bạn nên làm gì?",
+    guidance: [
+      "Không im lặng bỏ cuộc — cảm giác bất an của bạn xứng đáng được lắng nghe.",
+      "Tiếp tục tìm một người lớn khác tin cậy (giáo viên khác, tư vấn học đường, cha mẹ).",
+      "Ghi nhớ Tổng đài Quốc gia Bảo vệ Trẻ em 111 luôn miễn phí 24/7.",
     ],
   },
 ];
@@ -464,6 +735,11 @@ export function extractYouTubeId(url: string): string | null {
     /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/,
   );
   return match ? match[1] : null;
+}
+
+export function getYouTubeThumbnail(url: string): string | null {
+  const id = extractYouTubeId(url);
+  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
 }
 
 export const handbookChapters = [
