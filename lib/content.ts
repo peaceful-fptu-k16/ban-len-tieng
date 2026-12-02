@@ -592,13 +592,6 @@ export function getYouTubeThumbnail(url: string): string | null {
   return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
 }
 
-export const HANDBOOK_PDF = {
-  src: "/assets/cam-nang-ban-len-tieng.pdf",
-  downloadName: "Cam-nang-ban-len-tieng.pdf",
-  pageCount: 19,
-  fileSizeLabel: "5.57 MB",
-} as const;
-
 export interface HandbookPageItem {
   page: number;
   src: string;

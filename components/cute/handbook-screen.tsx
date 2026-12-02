@@ -7,8 +7,6 @@ import {
   ChevronRight,
   Clipboard,
   Columns2,
-  Download,
-  ExternalLink,
   FileText,
   Maximize2,
   MessageCircleHeart,
@@ -16,7 +14,7 @@ import {
   Square,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { HANDBOOK_PDF, handbookChapters, handbookPages } from "@/lib/content";
+import { handbookChapters, handbookPages } from "@/lib/content";
 import { ImageModal } from "./image-modal";
 import { Link, MascotSticker, PageHero, SquadMascot } from "./layout-chrome";
 
@@ -94,18 +92,15 @@ export function HandbookScreen() {
         <div className="cw-pdf-header">
           <div>
             <span className="cw-kicker">
-              <FileText /> Bản đầy đủ · {HANDBOOK_PDF.pageCount} trang
+              <FileText /> Bản đọc trực tuyến · {totalPages} trang
             </span>
             <h2>Đọc Cẩm nang Bạn lên tiếng</h2>
-            <p>Lật từng trang ngay tại đây, chạm vào trang để phóng to, hoặc tải bản PDF về máy.</p>
+            <p>Lật từng trang trực tiếp trên web hoặc chạm vào từng trang để phóng to đọc rõ hơn.</p>
           </div>
           <div className="cw-pdf-actions">
-            <a className="cw-button cw-button--primary" href={HANDBOOK_PDF.src} download={HANDBOOK_PDF.downloadName}>
-              <Download /> Tải PDF ({HANDBOOK_PDF.fileSizeLabel})
-            </a>
-            <a className="cw-button cw-button--white" href={HANDBOOK_PDF.src} target="_blank" rel="noreferrer">
-              Mở PDF tab mới <ExternalLink />
-            </a>
+            <button type="button" className="cw-button cw-button--primary" onClick={() => setModalIndex(leftIdx)}>
+              <Maximize2 /> Đọc toàn màn hình
+            </button>
           </div>
         </div>
 
@@ -160,7 +155,14 @@ export function HandbookScreen() {
                     aria-label={`Phóng to ${item.title}`}
                     key={item.page}
                   >
-                    <img src={item.src} alt={item.alt} width={item.width} height={item.height} />
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      width={item.width}
+                      height={item.height}
+                      draggable={false}
+                      onContextMenu={(event) => event.preventDefault()}
+                    />
                     <span className="cw-zoom-pill">
                       <Maximize2 /> Trang {item.page} · Phóng to
                     </span>

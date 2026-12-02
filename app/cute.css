@@ -462,7 +462,8 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
 .cw-pdf-header { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 22px; margin-bottom: 24px; padding: 26px 30px; border: 4px solid white; border-radius: 28px; background: linear-gradient(135deg, #f3ecff 0%, #fff4f8 55%, #eef9ff 100%); box-shadow: var(--cw-shadow); }
 .cw-pdf-header h2 { margin: 12px 0 6px; font-family: "Baloo 2", sans-serif; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.08; }
 .cw-pdf-header p { margin: 0; color: var(--cw-muted); font-size: 15px; line-height: 1.6; }
-.cw-pdf-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cw-pdf-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-self: end; }
+.cw-pdf-actions .cw-button { border: 0; cursor: pointer; }
 
 .cw-book-reader { display: grid; gap: 16px; padding: 24px; border: 4px solid white; border-radius: 32px; background: linear-gradient(160deg, #ffffff 0%, #f8f4ff 100%); box-shadow: var(--cw-shadow); }
 .cw-book-reader__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
@@ -482,7 +483,7 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
 .cw-book-page { position: relative; width: 100%; padding: 0; border: 4px solid white; border-radius: 18px; overflow: hidden; background: white; box-shadow: 0 18px 42px rgba(88,65,162,.16); cursor: zoom-in; transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease; }
 .cw-book-page:hover { transform: translateY(-4px); box-shadow: 0 24px 52px rgba(88,65,162,.24); }
 .cw-book-page:hover .cw-zoom-pill { transform: scale(1.06); }
-.cw-book-page img { width: 100%; height: auto; display: block; }
+.cw-book-page img { width: 100%; height: auto; display: block; user-select: none; -webkit-user-drag: none; }
 
 .cw-book-reader__arrow { position: absolute; top: 50%; z-index: 3; width: 48px; height: 48px; display: grid; place-items: center; border: 2px solid #dfd7f3; border-radius: 50%; color: var(--cw-purple); background: white; box-shadow: var(--cw-soft-shadow); transform: translateY(-50%); cursor: pointer; transition: transform .2s ease, background .2s ease; }
 .cw-book-reader__arrow:hover:not(:disabled) { background: var(--cw-yellow); transform: translateY(-50%) scale(1.07); }
@@ -586,6 +587,7 @@ body { background: var(--cw-ivory); color: var(--cw-ink); font-family: "Be Vietn
   .cw-home-hero__grid, .cw-safety-hero__grid { grid-template-columns: 1fr; }
   .cw-safety-banner { max-width: 600px; }
   .cw-pdf-header { grid-template-columns: 1fr; }
+  .cw-pdf-actions { justify-self: start; }
   .cw-home-hero__visual { min-height: 490px; }
   .cw-story-layout { grid-template-columns: 1fr; }
   .cw-contact-grid, .cw-safety-steps { grid-template-columns: repeat(2,1fr); }
