@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { ASSETS, homeNeeds, homeStories, journeyStations } from "@/lib/content";
+import { HomeReviewsStrip } from "./home-reviews-strip";
 import { ImageModal } from "./image-modal";
 import { Link, SquadMascot } from "./layout-chrome";
 
@@ -210,6 +211,8 @@ export function HomeScreen() {
           </article>
         </div>
       </section>
+
+      <HomeReviewsStrip />
 
       <section className="cw-section cw-shell">
         <div className="cw-promise">

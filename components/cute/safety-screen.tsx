@@ -27,6 +27,7 @@ import {
 import { copyTextToClipboard } from "@/lib/utils";
 import { ImageModal } from "./image-modal";
 import { MascotSticker, SquadMascot } from "./layout-chrome";
+import { ReviewSection } from "./review-section";
 
 const contactIcons = {
   school: School,
@@ -304,6 +305,8 @@ export function SafetyScreen() {
           })}
         </div>
       </section>
+
+      <ReviewSection />
 
       <ImageModal
         items={modalItems}
