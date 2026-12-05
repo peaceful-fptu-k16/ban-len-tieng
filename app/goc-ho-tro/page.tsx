@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CuteExperience } from "@/components/cute-experience";
+import { CuteShell } from "@/components/cute-experience";
+import { SafetyScreen } from "@/components/cute/safety-screen";
 
 export const metadata: Metadata = {
   title: "Góc hỗ trợ & Hộp thư số",
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function SupportCornerPage() {
-  return <CuteExperience screen="safety" />;
+  return (
+    <CuteShell screen="safety">
+      <SafetyScreen />
+    </CuteShell>
+  );
 }

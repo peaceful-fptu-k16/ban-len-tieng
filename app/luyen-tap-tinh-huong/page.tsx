@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CuteExperience } from "@/components/cute-experience";
+import { CuteShell } from "@/components/cute-experience";
+import { PracticeScreen } from "@/components/cute/practice-screen";
 
 export const metadata: Metadata = {
   title: "Luyện tập tình huống",
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function PracticeScenariosPage() {
-  return <CuteExperience screen="voice" />;
+  return (
+    <CuteShell screen="voice">
+      <PracticeScreen />
+    </CuteShell>
+  );
 }

@@ -1,9 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { recognizePosters } from "@/lib/content";
-import { ImageModal } from "./image-modal";
 import { Link, PageHero, SquadMascot } from "./layout-chrome";
+
+const ImageModal = dynamic(() => import("./image-modal").then((mod) => mod.ImageModal), {
+  ssr: false,
+});
 
 export function RecognizeScreen() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -45,6 +49,7 @@ export function RecognizeScreen() {
                   alt={`Infographic 6 dấu hiệu nhận diện ${poster.title.toLowerCase()}`}
                   width={poster.width}
                   height={poster.height}
+                  decoding="async"
                 />
               </button>
               <div>

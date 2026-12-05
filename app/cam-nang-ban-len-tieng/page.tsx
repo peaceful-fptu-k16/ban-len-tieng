@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CuteExperience } from "@/components/cute-experience";
+import { CuteShell } from "@/components/cute-experience";
+import { HandbookScreen } from "@/components/cute/handbook-screen";
 
 export const metadata: Metadata = {
   title: "Cẩm nang bạn lên tiếng",
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function HandbookPage() {
-  return <CuteExperience screen="handbook" />;
+  return (
+    <CuteShell screen="handbook">
+      <HandbookScreen />
+    </CuteShell>
+  );
 }

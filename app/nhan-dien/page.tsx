@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CuteExperience } from "@/components/cute-experience";
+import { CuteShell } from "@/components/cute-experience";
+import { RecognizeScreen } from "@/components/cute/recognize-screen";
 
 export const metadata: Metadata = {
   title: "Nhận diện hành vi bắt nạt",
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function RecognitionPage() {
-  return <CuteExperience screen="recognize" />;
+  return (
+    <CuteShell screen="recognize">
+      <RecognizeScreen />
+    </CuteShell>
+  );
 }

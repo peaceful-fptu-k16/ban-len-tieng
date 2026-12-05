@@ -22,7 +22,7 @@ export function HomeReviewsStrip() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/reviews?featured=1&limit=3", { cache: "no-store" })
+    fetch("/api/reviews?featured=1&limit=3")
       .then((res) => (res.ok ? (res.json() as Promise<ReviewsPublicResponse>) : null))
       .then((data) => {
         if (cancelled || !data) return;

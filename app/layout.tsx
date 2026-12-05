@@ -29,6 +29,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi">
+      <head>
+        <link rel="preconnect" href="https://i.ytimg.com" />
+      </head>
       <body className="antialiased">{children}</body>
     </html>
   );

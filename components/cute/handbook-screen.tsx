@@ -13,10 +13,16 @@ import {
   ShieldCheck,
   Square,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { handbookChapters, handbookPages } from "@/lib/content";
-import { ImageModal } from "./image-modal";
 import { Link, MascotSticker, PageHero, SquadMascot } from "./layout-chrome";
+
+const ImageModal = dynamic(() => import("./image-modal").then((mod) => mod.ImageModal), {
+  ssr: false,
+});
+
+const preloadedHandbookPages = new Set<string>();
 
 const chapterIcons = {
   recognize: BookOpen,
@@ -45,6 +51,19 @@ export function HandbookScreen() {
   const goNext = () => {
     setPageIndex(Math.min(totalPages - 1, leftIdx + (spreadMode ? 2 : 1)));
   };
+
+  useEffect(() => {
+    const candidates = [leftIdx - 1, lastVisibleIdx + 1, lastVisibleIdx + 2];
+    for (const idx of candidates) {
+      if (idx < 0 || idx >= totalPages) continue;
+      const src = handbookPages[idx].src;
+      if (preloadedHandbookPages.has(src)) continue;
+      preloadedHandbookPages.add(src);
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = src;
+    }
+  }, [leftIdx, lastVisibleIdx, totalPages]);
 
   useEffect(() => {
     if (modalIndex !== null) return;
@@ -160,6 +179,8 @@ export function HandbookScreen() {
                       alt={item.alt}
                       width={item.width}
                       height={item.height}
+                      decoding="async"
+                      fetchPriority="high"
                       draggable={false}
                       onContextMenu={(event) => event.preventDefault()}
                     />

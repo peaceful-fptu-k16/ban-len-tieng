@@ -60,7 +60,11 @@ export async function GET(request: Request) {
     const offset = Number.isFinite(rawOffset) ? Math.max(0, Math.trunc(rawOffset)) : 0;
 
     const data = await listPublicReviews({ limit, offset });
-    return Response.json(data);
+    return Response.json(data, {
+      headers: {
+        "Cache-Control": "public, s-maxage=15, stale-while-revalidate=60",
+      },
+    });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Không thể tải danh sách đánh giá.";
     return Response.json({ error: message }, { status: 500 });

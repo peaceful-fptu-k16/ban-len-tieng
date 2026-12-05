@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CuteExperience } from "@/components/cute-experience";
+import { CuteShell } from "@/components/cute-experience";
+import { HelpFriendScreen } from "@/components/cute/help-friend-screen";
 
 export const metadata: Metadata = {
   title: "Biết cách giúp bạn",
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function HelpFriendPage() {
-  return <CuteExperience screen="challenge" />;
+  return (
+    <CuteShell screen="challenge">
+      <HelpFriendScreen />
+    </CuteShell>
+  );
 }

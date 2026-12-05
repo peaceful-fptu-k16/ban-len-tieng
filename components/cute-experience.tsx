@@ -1,22 +1,17 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import type { Screen } from "@/lib/content";
-import { HandbookScreen } from "./cute/handbook-screen";
-import { HelpFriendScreen } from "./cute/help-friend-screen";
-import { HomeScreen } from "./cute/home-screen";
 import { BottomNav, Footer, Header } from "./cute/layout-chrome";
-import { PracticeScreen } from "./cute/practice-screen";
-import { RecognizeScreen } from "./cute/recognize-screen";
-import { SafetyScreen } from "./cute/safety-screen";
 
-export function CuteExperience({ screen }: { screen: Screen }) {
+export function CuteShell({ screen, children }: { screen: Screen; children: ReactNode }) {
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>(".cw-reveal");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       nodes.forEach((node) => node.classList.add("is-visible"));
       return;
     }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -26,9 +21,19 @@ export function CuteExperience({ screen }: { screen: Screen }) {
           }
         });
       },
-      { threshold: 0.12 },
+      { threshold: 0.04, rootMargin: "0px 0px 90px 0px" },
     );
-    nodes.forEach((node) => observer.observe(node));
+
+    const viewHeight = window.innerHeight || 800;
+    nodes.forEach((node) => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < viewHeight + 90) {
+        node.classList.add("is-visible");
+      } else {
+        observer.observe(node);
+      }
+    });
+
     return () => observer.disconnect();
   }, [screen]);
 
@@ -38,14 +43,7 @@ export function CuteExperience({ screen }: { screen: Screen }) {
         Đi tới nội dung chính
       </a>
       <Header screen={screen} />
-      <main id="cute-main">
-        {screen === "home" && <HomeScreen />}
-        {screen === "recognize" && <RecognizeScreen />}
-        {screen === "challenge" && <HelpFriendScreen />}
-        {screen === "voice" && <PracticeScreen />}
-        {screen === "handbook" && <HandbookScreen />}
-        {screen === "safety" && <SafetyScreen />}
-      </main>
+      <main id="cute-main">{children}</main>
       <Footer />
       <BottomNav screen={screen} />
     </div>

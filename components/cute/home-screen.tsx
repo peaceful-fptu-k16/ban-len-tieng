@@ -14,11 +14,15 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { ASSETS, homeNeeds, homeStories, journeyStations } from "@/lib/content";
 import { HomeReviewsStrip } from "./home-reviews-strip";
-import { ImageModal } from "./image-modal";
 import { Link, SquadMascot } from "./layout-chrome";
+
+const ImageModal = dynamic(() => import("./image-modal").then((mod) => mod.ImageModal), {
+  ssr: false,
+});
 
 const needIcons = {
   recognize: BookOpen,
@@ -62,6 +66,8 @@ export function HomeScreen() {
                 alt={ASSETS.homeBanner.alt}
                 width={ASSETS.homeBanner.width}
                 height={ASSETS.homeBanner.height}
+                decoding="async"
+                fetchPriority="high"
               />
               <span className="cw-zoom-pill">
                 <Maximize2 /> Xem lớn

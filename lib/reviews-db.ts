@@ -16,12 +16,15 @@ import {
 
 const BLOB_PATHNAME = "reviews-store.json";
 const LOCAL_STORE_PATH = path.join(process.cwd(), ".data", "reviews-store.json");
+const STORE_CACHE_TTL_MS = 30_000;
 
 interface ReviewsStoreData {
   nextId: number;
   requireModeration: boolean;
   reviews: AdminReview[];
 }
+
+let cachedStore: { data: ReviewsStoreData; expiresAt: number } | null = null;
 
 function defaultStore(): ReviewsStoreData {
   return {
@@ -70,26 +73,35 @@ function usesVercelBlob(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 }
 
-async function readStore(): Promise<ReviewsStoreData> {
+async function readStore(options?: { forceFresh?: boolean }): Promise<ReviewsStoreData> {
+  if (!options?.forceFresh && cachedStore && cachedStore.expiresAt > Date.now()) {
+    return cachedStore.data;
+  }
+
+  let loaded: ReviewsStoreData;
   if (usesVercelBlob()) {
     const result = await get(BLOB_PATHNAME, { access: "private", useCache: false });
     if (!result || result.statusCode !== 200 || !result.stream) {
-      return defaultStore();
+      loaded = defaultStore();
+    } else {
+      try {
+        const text = await new Response(result.stream).text();
+        loaded = sanitizeStore(JSON.parse(text));
+      } catch {
+        loaded = defaultStore();
+      }
     }
+  } else {
     try {
-      const text = await new Response(result.stream).text();
-      return sanitizeStore(JSON.parse(text));
+      const text = await readFile(LOCAL_STORE_PATH, "utf8");
+      loaded = sanitizeStore(JSON.parse(text));
     } catch {
-      return defaultStore();
+      loaded = defaultStore();
     }
   }
 
-  try {
-    const text = await readFile(LOCAL_STORE_PATH, "utf8");
-    return sanitizeStore(JSON.parse(text));
-  } catch {
-    return defaultStore();
-  }
+  cachedStore = { data: loaded, expiresAt: Date.now() + STORE_CACHE_TTL_MS };
+  return loaded;
 }
 
 async function writeStore(store: ReviewsStoreData): Promise<void> {
@@ -100,11 +112,11 @@ async function writeStore(store: ReviewsStoreData): Promise<void> {
       allowOverwrite: true,
       contentType: "application/json",
     });
-    return;
+  } else {
+    await mkdir(path.dirname(LOCAL_STORE_PATH), { recursive: true });
+    await writeFile(LOCAL_STORE_PATH, payload, "utf8");
   }
-
-  await mkdir(path.dirname(LOCAL_STORE_PATH), { recursive: true });
-  await writeFile(LOCAL_STORE_PATH, payload, "utf8");
+  cachedStore = { data: store, expiresAt: Date.now() + STORE_CACHE_TTL_MS };
 }
 
 export function sortReviews(items: AdminReview[]): AdminReview[] {
@@ -174,7 +186,7 @@ export async function createGuestReview(input: {
   content: string;
   flagged: boolean;
 }): Promise<{ status: ReviewStatus; review: PublicReview }> {
-  const store = await readStore();
+  const store = await readStore({ forceFresh: true });
   const status: ReviewStatus = store.requireModeration || input.flagged ? "pending" : "approved";
   const created: AdminReview = {
     id: store.nextId,
@@ -207,7 +219,7 @@ export async function listAdminReviews({
   ratingFilter: string;
   query: string;
 }): Promise<AdminReviewsResponse> {
-  const store = await readStore();
+  const store = await readStore({ forceFresh: true });
   const sorted = sortReviews(store.reviews);
 
   const counts: AdminCounts = {
@@ -250,7 +262,7 @@ export async function updateAdminReview(
   id: number,
   patch: { status?: ReviewStatus; isPinned?: boolean; adminReply?: string },
 ): Promise<AdminReview | null> {
-  const store = await readStore();
+  const store = await readStore({ forceFresh: true });
   const target = store.reviews.find((item) => item.id === id);
   if (!target) return null;
 
@@ -271,7 +283,7 @@ export async function updateAdminReview(
 }
 
 export async function deleteAdminReview(id: number): Promise<boolean> {
-  const store = await readStore();
+  const store = await readStore({ forceFresh: true });
   const prevLen = store.reviews.length;
   store.reviews = store.reviews.filter((item) => item.id !== id);
   if (store.reviews.length === prevLen) return false;
@@ -280,7 +292,7 @@ export async function deleteAdminReview(id: number): Promise<boolean> {
 }
 
 export async function setRequireModeration(value: boolean): Promise<boolean> {
-  const store = await readStore();
+  const store = await readStore({ forceFresh: true });
   store.requireModeration = value;
   await writeStore(store);
   return value;

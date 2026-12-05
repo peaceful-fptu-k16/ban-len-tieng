@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import {
   ASSETS,
@@ -25,9 +26,12 @@ import {
   supportScripts,
 } from "@/lib/content";
 import { copyTextToClipboard } from "@/lib/utils";
-import { ImageModal } from "./image-modal";
 import { MascotSticker, SquadMascot } from "./layout-chrome";
 import { ReviewSection } from "./review-section";
+
+const ImageModal = dynamic(() => import("./image-modal").then((mod) => mod.ImageModal), {
+  ssr: false,
+});
 
 const contactIcons = {
   school: School,
@@ -99,6 +103,8 @@ export function SafetyScreen() {
                 alt={ASSETS.safetyPosterModel.alt}
                 width={ASSETS.safetyPosterModel.width}
                 height={ASSETS.safetyPosterModel.height}
+                decoding="async"
+                fetchPriority="high"
               />
               <span className="cw-zoom-pill">
                 <Maximize2 /> Xem lớn
@@ -164,6 +170,7 @@ export function SafetyScreen() {
                   width={poster.width}
                   height={poster.height}
                   loading="lazy"
+                  decoding="async"
                 />
                 <span className="cw-zoom-pill">
                   <Maximize2 /> Xem lớn

@@ -1,11 +1,15 @@
 "use client";
 
 import { CheckCircle2, Heart, Maximize2, MessageCircleHeart, School, ShieldCheck, Users, Wifi, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { helpDirectSteps, helpFriendPosters, helpFriendVideos, helpOnlineSteps } from "@/lib/content";
-import { ImageModal } from "./image-modal";
 import { Link, MascotSticker, PageHero } from "./layout-chrome";
 import { VideoPlaylist } from "./video-playlist";
+
+const ImageModal = dynamic(() => import("./image-modal").then((mod) => mod.ImageModal), {
+  ssr: false,
+});
 
 export function HelpFriendScreen() {
   const [path, setPath] = useState<"direct" | "online">("direct");
@@ -53,6 +57,7 @@ export function HelpFriendScreen() {
                   width={poster.width}
                   height={poster.height}
                   loading="lazy"
+                  decoding="async"
                 />
                 <span className="cw-zoom-pill">
                   <Maximize2 /> Xem lớn

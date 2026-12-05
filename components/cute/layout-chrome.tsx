@@ -15,6 +15,7 @@ import {
   Star,
   X,
 } from "lucide-react";
+import NextLink from "next/link";
 import { useEffect, useState, type AnchorHTMLAttributes } from "react";
 import { ASSETS, DIGITAL_MAILBOX_URL, mascotLines, navigation, type Screen } from "@/lib/content";
 
@@ -29,9 +30,10 @@ const navIcons = {
   safety: ShieldCheck,
 } as const;
 
-// Dùng thẻ neo thật để mọi điều hướng hoạt động ổn định cả khi Site chạy
-// sau lớp xác thực riêng tư. Runtime trước đó đã giữ URL ở trang hiện tại.
 export function Link({ href, ...props }: SiteLinkProps) {
+  if (href.startsWith("/")) {
+    return <NextLink href={href} {...props} />;
+  }
   return <a href={href} {...props} />;
 }
 
@@ -71,6 +73,8 @@ export function SquadMascot({
         width={ASSETS.mascot.width}
         height={ASSETS.mascot.height}
         loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        fetchPriority={priority ? "high" : "auto"}
       />
       <span className="cw-mascot__spark cw-mascot__spark--a" aria-hidden="true">
         <Sparkles />
